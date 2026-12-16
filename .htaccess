@@ -1,0 +1,23 @@
+# Cache e compressão (PageSpeed)
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/json
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType audio/mpeg "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 month"
+ExpiresByType text/javascript "access plus 1 month"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(webp|png|jpe?g|svg|mp3|js)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+Header set X-Content-Type-Options "nosniff"
+</IfModule>
+AddType image/webp .webp
+AddType text/javascript .js

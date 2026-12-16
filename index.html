@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ValaTracks · Beats da ValaTracks</title>
+<title>ValaTracks · Beats, drum kits e sample packs</title>
 <meta name="claude:search" content="Loja de beats da ValaTracks: catálogo de trap, drill, boom bap e R&amp;B com player de pontos (dither) que reage ao grave, filtros, licenças, kits de bateria, catálogo de peças da marca e checkout simulado. Visual preto com verde lime e logo cromada, no estilo de uma beat store.">
 <meta name="description" content="Beats de trap, drill, boom bap e R&amp;B da ValaTracks. Ouça o catálogo, escolha a licença (Básica, Premium, Stems ou Exclusiva) e receba os arquivos no e-mail.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#080807">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ValaTracks">
-<meta property="og:title" content="ValaTracks · Beats da ValaTracks">
+<meta property="og:title" content="ValaTracks · Beats, drum kits e sample packs">
 <meta property="og:description" content="Beats prontos pra sua próxima faixa. Licença na hora, Pix ou cartão e entrega no e-mail.">
 <meta property="og:image" content="og.jpg">
 <meta property="og:locale" content="pt_BR">
@@ -2616,7 +2616,7 @@ function route(){const h=location.hash.slice(1);let v='home';
  if(fp.classList.contains('open'))closeFp();
  if(v==='beat'){renderBeatPage(h.slice(5));scrollTo(0,0)}
  else if(v==='co'){document.title='Finalizar compra · ValaTracks';renderCheckout();scrollTo(0,0)}
- else{document.title='ValaTracks · Beats da ValaTracks';const el=h&&document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView());else if(view!=='home'||h==='top')scrollTo(0,0);$$('canvas[data-wave]',$('#v-home')).forEach(c=>paintId(c.dataset.wave))}
+ else{document.title='ValaTracks · Beats, drum kits e sample packs';const el=h&&document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView());else if(view!=='home'||h==='top')scrollTo(0,0);$$('canvas[data-wave]',$('#v-home')).forEach(c=>paintId(c.dataset.wave))}
  view=v}
 addEventListener('hashchange',route);
 

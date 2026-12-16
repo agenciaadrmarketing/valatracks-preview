@@ -1171,6 +1171,10 @@ html.lenis,html.lenis body{height:auto}
 .vit-bgs::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 62% 42%,transparent 0,color-mix(in oklab,var(--vb) 55%,transparent) 70%,var(--vb) 100%),linear-gradient(180deg,color-mix(in oklab,var(--vb) 35%,transparent),transparent 30%,transparent 60%,color-mix(in oklab,var(--vb) 70%,transparent));transition:background .9s}
 @media(max-width:760px){.vit-bgi{filter:blur(36px) saturate(1.35)}.vit-bgs::after{background:radial-gradient(90% 55% at 50% 36%,transparent 0,color-mix(in oklab,var(--vb) 50%,transparent) 72%,var(--vb) 100%),linear-gradient(180deg,transparent 45%,color-mix(in oklab,var(--vb) 80%,transparent) 78%)}}
 @media(prefers-reduced-motion:reduce){.vit-bgi{transition:opacity .4s}}
+
+/* âncoras: cortina de transição para saltos longos */
+.anc-veil{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;background:radial-gradient(120% 80% at 50% 50%,rgba(8,8,7,.55),#080807 70%);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .38s cubic-bezier(.4,0,.2,1)}
+.anc-veil.on{opacity:1}
 </style>
 </head>
 <body>
@@ -2422,8 +2426,17 @@ float fx=p.x/uRes.x,fy=p.y/uRes.y;col*=smoothstep(0.,max(uFadeY,.0001),fy)*smoot
 /* ---------- rolagem suave com inércia (mesma configuração do site DELFXS) ---------- */
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const go=()=>{if(!window.Lenis)return;const L=new Lenis({lerp:.11,wheelMultiplier:.95,smoothWheel:true,autoRaf:true,prevent:n=>!!(n.closest&&n.closest('#sheet,#fp,dialog,[data-lenis-prevent],.drops,.dc-root,.ebc,#archive .chips,.mart'))});window.__lenis=L;
-  const hdr=()=>{const h=document.querySelector('header.top');return h?-h.offsetHeight:0};
-  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');if(id.length<2)return;const t=document.querySelector(id);if(!t)return;e.preventDefault();L.scrollTo(t,{offset:id==='#top'?0:hdr(),duration:1.3,easing:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2});history.replaceState(null,'',id)},true);
+  const hdr=()=>{const h=document.querySelector('header.top');if(!h)return 0;const p=getComputedStyle(h).position;return p==='fixed'||p==='sticky'?-h.offsetHeight:0};
+  /* âncoras: perto = rolagem suave com duração pela distância; longe = cortina rápida (some, pula, volta), sem atravessar a página inteira */
+  const RED=matchMedia('(prefers-reduced-motion: reduce)').matches,ease=x=>1-Math.pow(1-x,4),curtain=document.createElement('div');curtain.className='anc-veil';curtain.setAttribute('aria-hidden','true');document.body.appendChild(curtain);let busy=false;
+  const go=(t,id)=>{const off=id==='#top'?0:hdr();const y=Math.max(0,t.getBoundingClientRect().top+scrollY+off),d=Math.abs(y-scrollY),vh=innerHeight;
+   if(RED){L.scrollTo(y,{immediate:true});return}
+   if(d<=vh*2.6){L.scrollTo(y,{duration:Math.min(1.5,Math.max(.75,.55+d/vh*.32)),easing:ease});return}
+   if(busy)return;busy=true;const dir=y>scrollY?1:-1;
+   L.scrollTo(scrollY+dir*vh*.45,{duration:.42,easing:x=>x*x});curtain.classList.add('on');
+   setTimeout(()=>{L.scrollTo(y-dir*vh*.35,{immediate:true,force:true});document.body.classList.add('anc-in');
+    requestAnimationFrame(()=>{L.scrollTo(y,{duration:.85,easing:ease,force:true});curtain.classList.remove('on');setTimeout(()=>{document.body.classList.remove('anc-in');busy=false},900)})},400)};
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');if(id.length<2)return;const t=document.querySelector(id);if(!t)return;e.preventDefault();go(t,id);history.replaceState(null,'',id)},true);
   const lockers=[document.getElementById('sheet'),document.getElementById('fp'),document.getElementById('intro')].filter(Boolean);
   const chk=()=>{const busy=(document.getElementById('sheet')&&!document.getElementById('sheet').hidden)||document.documentElement.classList.contains('fp-lock')||(document.getElementById('intro')&&!document.getElementById('intro').hidden&&getComputedStyle(document.getElementById('intro')).display!=='none');busy?L.stop():L.start()};
   new MutationObserver(chk).observe(document.documentElement,{attributes:true,attributeFilter:['class']});lockers.forEach(el=>new MutationObserver(chk).observe(el,{attributes:true,attributeFilter:['hidden','class','style']}));chk()};

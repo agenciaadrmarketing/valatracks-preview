@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ValaTracks · Beats de Valadares</title>
-<meta name="claude:search" content="Loja de beats da ValaTracks, do produtor Valadares: catálogo de trap, drill, boom bap e R&amp;B com player de pontos (dither) que reage ao grave, filtros, licenças, kits de bateria, catálogo de peças da marca e checkout simulado. Visual preto com verde lime e logo cromada, no estilo de uma beat store.">
-<meta name="description" content="Beats de trap, drill, boom bap e R&amp;B do produtor Valadares. Ouça o catálogo, escolha a licença (Básica, Premium, Stems ou Exclusiva) e receba os arquivos no e-mail.">
+<title>ValaTracks · Beats da ValaTracks</title>
+<meta name="claude:search" content="Loja de beats da ValaTracks: catálogo de trap, drill, boom bap e R&amp;B com player de pontos (dither) que reage ao grave, filtros, licenças, kits de bateria, catálogo de peças da marca e checkout simulado. Visual preto com verde lime e logo cromada, no estilo de uma beat store.">
+<meta name="description" content="Beats de trap, drill, boom bap e R&amp;B da ValaTracks. Ouça o catálogo, escolha a licença (Básica, Premium, Stems ou Exclusiva) e receba os arquivos no e-mail.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#080807">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ValaTracks">
-<meta property="og:title" content="ValaTracks · Beats de Valadares">
+<meta property="og:title" content="ValaTracks · Beats da ValaTracks">
 <meta property="og:description" content="Beats prontos pra sua próxima faixa. Licença na hora, Pix ou cartão e entrega no e-mail.">
 <meta property="og:image" content="og.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MusicGroup","name":"ValaTracks","description":"Produtora de beats do produtor Valadares: trap, drill, boom bap e R&B.","genre":["Trap","Drill","Boom bap","R&B","Lo-fi","Afro","Funk BR"],"member":{"@type":"Person","name":"Valadares","jobTitle":"Produtor musical"},"logo":"img/mg-lime.webp"},{"@type":"OfferCatalog","name":"Licenças de beats ValaTracks","itemListElement":[{"@type":"Offer","name":"Licença Básica (MP3)","price":"49.90","priceCurrency":"BRL"},{"@type":"Offer","name":"Licença Premium (MP3 + WAV)","price":"99.90","priceCurrency":"BRL"},{"@type":"Offer","name":"Licença Stems (trilhas separadas)","price":"199.90","priceCurrency":"BRL"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MusicGroup","name":"ValaTracks","description":"Produtora de beats ValaTracks: trap, drill, boom bap e R&B.","genre":["Trap","Drill","Boom bap","R&B","Lo-fi","Afro","Funk BR"],"member":{"@type":"Person","name":"ValaTracks","jobTitle":"Produtor musical"},"logo":"img/mg-lime.webp"},{"@type":"OfferCatalog","name":"Licenças de beats ValaTracks","itemListElement":[{"@type":"Offer","name":"Licença Básica (MP3)","price":"49.90","priceCurrency":"BRL"},{"@type":"Offer","name":"Licença Premium (MP3 + WAV)","price":"99.90","priceCurrency":"BRL"},{"@type":"Offer","name":"Licença Stems (trilhas separadas)","price":"199.90","priceCurrency":"BRL"}]}]}</script>
 <link rel="modulepreload" href="js/vt3d.js">
 <link rel="preload" as="fetch" href="img/wordmark.svg" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -574,11 +574,18 @@ header.top .logo .mgl{height:30px;width:auto}
 
 
 
-/* rodapé: brilho que sobe do chão no fim da página (Ruixen Gradient Footer, nas cores da marca) */
-.vf{position:relative;padding-bottom:calc(42vh + 22px)!important}
+/* rodapé: aurora verde que nasce atrás do rodapé conforme ele entra na tela */
+.vf{position:relative;overflow:hidden;padding-bottom:calc(clamp(90px,10vw,140px) + 22px)!important}
+body:has(#player.show) .vf{padding-bottom:calc(clamp(90px,10vw,140px) + 110px)!important}
 .vf>*:not(.vfg){position:relative;z-index:1}
-.vfg{position:fixed;left:0;right:0;bottom:0;height:42vh;pointer-events:none;transform-origin:bottom;transform:scaleY(0);will-change:transform;z-index:0;visibility:hidden}
-.vfg svg{width:100%;height:100%;display:block}
+.vfg{position:absolute;left:0;right:0;bottom:0;height:clamp(300px,36vw,520px);pointer-events:none;z-index:0;--p:0;opacity:calc(.25 + var(--p)*.75)}
+.vfg i{position:absolute;left:50%;bottom:0;border-radius:50%;filter:blur(clamp(30px,5vw,70px));transform:translate(-50%,calc((1 - var(--p))*55%)) scale(calc(.75 + var(--p)*.25));transition:transform .2s linear}
+.vfg .g1{width:130%;height:80%;bottom:-34%;background:radial-gradient(closest-side,rgba(198,250,5,.55) 0%,rgba(222,255,120,.35) 50%,transparent 100%)}
+.vfg .g2{width:78%;height:62%;bottom:-24%;background:radial-gradient(closest-side,#C6FA05 0%,rgba(198,250,5,.75) 40%,transparent 100%);animation:vfgA 9s ease-in-out infinite alternate}
+.vfg .g3{width:42%;height:40%;bottom:-16%;background:radial-gradient(closest-side,#f4ffc2 0%,rgba(226,255,140,.7) 45%,transparent 100%);animation:vfgB 7s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes vfgA{0%{margin-left:-6%}100%{margin-left:6%}}
+@keyframes vfgB{0%{margin-left:5%;opacity:.8}100%{margin-left:-5%;opacity:1}}
+@media (prefers-reduced-motion:reduce){.vfg i{animation:none}}
 .vf-legal{position:relative;z-index:2}
 /* capas: carrossel com bordas derretendo (Edge Blur Carousel, adaptado sem React) */
 .ebc{position:relative;height:min(86svh,720px);min-height:520px;background:#080807;overflow:hidden;touch-action:pan-y;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
@@ -918,6 +925,144 @@ header.top .logo .mgl{height:30px;width:auto}
 @media(min-width:1800px){
  .wrap{max-width:1480px}
 }
+
+/* ===== revisão de alinhamento e acabamento ===== */
+/* hero: logo 3D mais compacto, dica colada no logo, CTAs com a mesma altura */
+.w3d{aspect-ratio:16/5.2}
+.w3d-hint{bottom:-10px}
+.h3d-kick{margin-top:26px!important}
+.hero .ctas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.vtb{--h:48px;font:600 15px/1 var(--f);letter-spacing:.01em;text-transform:none;padding-right:24px}
+.vtb__s{top:4px;bottom:4px;left:4px}
+.vtb:hover .vtb__s,.vtb:focus-visible .vtb__s{width:calc(100% - 8px)}
+.btn.btn.btn{min-height:48px}
+.row .btn.btn.btn,.drop .btn.btn.btn,.ma .btn.btn.btn{min-height:38px}
+/* drops: dados em uma linha, botão embaixo alinhado à esquerda */
+.drop .d2{flex-direction:column;align-items:flex-start;gap:10px}
+.drop .d2 .mono,.drop .d2 .mute{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* kits e packs: grade alinhada com o título e botões na mesma linha */
+.mart{padding-left:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+.ma{display:flex;flex-direction:column}
+.ma-info{flex:1;display:flex;flex-direction:column}
+.ma-info .d2{margin-top:auto;padding-top:10px}
+@media(max-width:1100px){.mart{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.mart{grid-template-columns:repeat(2,minmax(0,1fr));padding-left:0}}
+/* botão desativado: escuro, sem virar mancha branca */
+.btn.btn.btn:disabled{background:#232321!important;color:rgba(241,240,237,.38)!important;border-color:#2e2e2c!important;text-shadow:none;box-shadow:none;filter:none}
+.light .btn.btn.btn:disabled{background:#e2e1dc!important;color:#8a8984!important;border-color:#d3d2cc!important}
+/* rodapé: todos os links com o mesmo espaçamento */
+.vf-col ul{gap:0}
+.vf-col li>a,.vf-col li>button{display:block;padding:5px 0;line-height:1.35;font-size:15px}
+/* capas: legenda abaixo do reflexo, sem sobrepor */
+.ebc-cap{bottom:26px}
+.ebc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,#080807 70%);pointer-events:none;z-index:1}
+
+@media(max-width:760px){
+ .w3d{aspect-ratio:16/9;width:100%}
+ .hero .ctas,.final .ctas{flex-direction:column;align-items:stretch;max-width:320px;margin-inline:auto;width:100%}
+ .hero .ctas>*,.final .ctas>*{width:100%;justify-content:center}
+ .vtb{justify-content:center;padding-left:calc(var(--h)*1.18 + 16px)}
+}
+
+/* player em tela cheia: abre e fecha suave, arrastar para baixo fecha */
+#fp{transition:transform .5s cubic-bezier(.32,.72,0,1),visibility 0s linear .5s;will-change:transform;overscroll-behavior:contain;border-radius:0}
+#fp.open{transition:transform .5s cubic-bezier(.32,.72,0,1),visibility 0s}
+#fp.fp-drag{transition:none;border-radius:20px 20px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+#fp::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:rgba(241,240,237,.25);margin:0 auto 6px;flex:none}
+html.fp-lock,html.fp-lock body{overflow:hidden}
+@media(min-width:761px){#fp::before{display:none}}
+
+/* ===== celular estilo app de música (Spotify/SoundCloud) ===== */
+.tabbar{display:none}
+@media(max-width:760px){
+ :root{--tabH:calc(58px + env(safe-area-inset-bottom,0px))}
+ .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;height:var(--tabH);padding-bottom:env(safe-area-inset-bottom,0px);background:linear-gradient(180deg,rgba(8,8,7,.82),#080807 55%);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid rgba(241,240,237,.06)}
+ .tabbar>a,.tabbar>button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:rgba(241,240,237,.55);font:600 10.5px/1 var(--f);text-decoration:none;background:none;border:0;position:relative;-webkit-tap-highlight-color:transparent;transition:color .2s}
+ .tabbar svg{width:23px;height:23px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+ .tabbar .on{color:#F1F0ED}.tabbar .on svg{color:var(--acc)}
+ .tabbar>*:active svg{transform:scale(.86)}
+ .tabbar .tct{position:absolute;top:7px;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:8px;background:var(--acc);color:#0b0b0a;font:700 10px/16px var(--f);padding:0 4px}
+ header.top .navt,header.top .cartb{display:none}
+ #player{bottom:var(--tabH);left:8px;right:8px;border-radius:12px;border:0;background:var(--plbg,#1c1c1a);box-shadow:0 10px 30px rgba(0,0,0,.45);padding:7px 8px;overflow:hidden;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility .45s,background-color .6s}
+ #player .pl-l .art{border-radius:6px;overflow:hidden}
+ #player.swipe{transition:none}
+ .mini-prog{top:auto;bottom:0;left:8px;right:8px;height:2px;background:rgba(241,240,237,.18);border-radius:2px}
+ body{padding-bottom:var(--tabH)}
+ body:has(#player.show) .vf{padding-bottom:calc(clamp(90px,10vw,140px) + 150px)!important}
+ .vf{padding-bottom:calc(clamp(90px,10vw,140px) + 80px)!important}
+ #fp{z-index:60}
+ #fp{background:linear-gradient(180deg,var(--fpc,#2a2a26) 0%,#0b0b0a 62%)}
+}
+
+/* folha de licença: total em cima, dois botões do mesmo tamanho */
+.sh-f:has(.lic-tot){flex-direction:column;align-items:stretch;gap:12px;padding:14px 20px calc(16px + env(safe-area-inset-bottom,0px))}
+.lic-tot{display:flex;justify-content:space-between;align-items:baseline}
+.lic-tot .mute{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.lic-tot .price{font:700 22px var(--mono)}
+.lic-act{display:grid;grid-template-columns:1fr 1.25fr;gap:10px}
+.lic-act .btn{width:100%;min-height:50px!important;padding:0 12px!important;font-size:15px}
+@media(max-width:380px){.lic-act{grid-template-columns:1fr}.lic-act #licBuy{order:-1}}
+@media(min-width:761px){.sh-f:has(.lic-tot){flex-direction:row;align-items:center}.lic-tot{flex-direction:column;align-items:flex-start;gap:2px;margin-right:auto}.lic-act{grid-template-columns:auto auto}}
+/* catálogo no celular: busca grande, filtros em linha que desliza, ajustes num botão */
+.ftoggle{display:none}
+@media(max-width:760px){
+ #archive .tools{grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+ #archive .tools .srch{grid-column:auto}
+ #archive .tools .srch>span:first-child{display:none}
+ #archive .srch .in{min-height:48px;border-radius:12px;background:#fff;border-color:transparent;box-shadow:0 1px 0 rgba(0,0,0,.04),0 0 0 1px rgba(11,11,10,.08)}
+ #archive .tools>.fld:not(.srch),#archive .tools>.views{display:none}
+ #archive.fopen .tools>.fld:not(.srch){display:flex;grid-column:1/-1}
+ #archive.fopen .tools>.views{display:flex;grid-column:1/-1}
+ .ftoggle{display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 14px;border-radius:12px;border:0;background:#0b0b0a;color:#F1F0ED;font:600 14px var(--f);cursor:pointer;position:relative}
+ .ftoggle svg{width:18px;height:18px}
+ .ftoggle b{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--acc);display:none}
+ #archive.fset .ftoggle b{display:block}
+ #archive .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--gut,16px));padding:2px var(--gut,16px);-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+ #archive .chips::-webkit-scrollbar{display:none}
+ #archive .chips .lbl{display:none}
+ #archive .chip{flex:none;min-height:34px;border-radius:17px;font-size:13.5px;background:#fff;border-color:transparent;box-shadow:0 0 0 1px rgba(11,11,10,.1)}
+ #archive .chip[aria-pressed=true]{background:#0b0b0a;color:#F1F0ED;box-shadow:none}
+ #archive .chips .in.mono{flex:none;width:70px!important;min-height:34px!important;border-radius:17px;text-align:center;padding:0 8px}
+ #archive .chips>.mute{flex:none;font-size:13px}
+ #archive .bar2 .note{font-size:12px}
+ #archive .sec-h{margin-bottom:14px}
+}
+
+@media(max-width:760px){
+ #archive .tools .srch{grid-row:1;grid-column:1}
+ #archive .tools .ftoggle{grid-row:1;grid-column:2}
+ #archive.fopen .tools>.fld:not(.srch){display:grid;gap:6px}
+ #archive.fopen .tools>.fld:not(.srch)>span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+ #archive.fopen .tools>.fld .in{min-height:46px;border-radius:12px;background:#fff;border-color:transparent;box-shadow:0 0 0 1px rgba(11,11,10,.1)}
+ #archive.fopen .tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+ #archive.fopen .tools .srch{grid-column:1/3}
+ #archive.fopen .tools .ftoggle{grid-column:3}
+ #archive.fopen .tools>.fld:nth-of-type(2){grid-column:1/2}
+ #archive.fopen .tools>.fld:nth-of-type(3){grid-column:2/4}
+ #archive.fopen .tools>.fld:nth-of-type(4){grid-column:1/-1}
+ #archive.fopen .ftoggle{background:var(--acc);color:#0b0b0a}
+ .lic-act{grid-template-columns:1fr}
+ .lic-act #licBuy{order:-1}
+ .ma-info{text-align:left}
+ .ma-info .d2{flex-direction:column;align-items:stretch}
+ .ma-info .d2 .mono,.ma-info .d2 .price{text-align:left}
+}
+
+/* dúvidas: abre e fecha suave, pergunta ativa em destaque */
+.faq details{border-bottom:1px solid var(--line);border-radius:0;transition:background-color .35s ease,border-color .35s ease,padding .35s ease;padding:0 4px}
+.faq summary{align-items:center;transition:color .3s ease;-webkit-tap-highlight-color:transparent}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:
+ linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,
+ linear-gradient(currentColor,currentColor) center/2px 12px no-repeat;color:#0b0b0a;box-shadow:inset 0 0 0 1px rgba(11,11,10,.18);transition:transform .45s cubic-bezier(.2,.8,.2,1),background-color .3s,color .3s,box-shadow .3s}
+.faq details[open] summary::after{content:"";transform:rotate(135deg)}
+.faq details.is-open{background:#0b0b0a;border-color:transparent;padding:0 18px;border-radius:16px}
+.faq details.is-open summary{color:#F1F0ED}
+.faq details.is-open summary::after{background-color:var(--acc);color:#0b0b0a;box-shadow:none}
+.faq details.is-open p{color:rgba(241,240,237,.72)}
+.faq details .faq-b{overflow:hidden}
+.faq details:not(.is-open):hover summary{color:#3c4d00}
+@media (prefers-reduced-motion:reduce){.faq details,.faq summary::after{transition:none}}
 </style>
 </head>
 <body>
@@ -927,7 +1072,7 @@ header.top .logo .mgl{height:30px;width:auto}
  <canvas class="vhp-canvas" aria-hidden="true"></canvas>
  <div class="vhp-dots" aria-hidden="true" hidden></div>
  <svg class="vhp-ring" aria-hidden="true"><g id="vhpRing"><defs><path id="vhpRp"/></defs><circle id="vhpC1" fill="none" stroke="#080807" opacity=".55"/><circle id="vhpC2" fill="none" stroke="#080807" stroke-width=".75" opacity=".35"/><text opacity=".62"><textPath href="#vhpRp" id="vhpRt"></textPath></text></g></svg>
- <div class="vhp-label" aria-hidden="true"><img src="img/mg-lime.webp" alt="" loading="lazy" decoding="async"><span class="vhp-title">ValaTracks</span><span class="vhp-sub">prod. Valadares</span><span class="vhp-big"><b id="vhpWord">Carregando</b><span class="vhp-count" id="vhpCount">000</span></span><span class="vhp-cred">Beats e licenças<br>Catálogo · Vol. 01</span></div>
+ <div class="vhp-label" aria-hidden="true"><img src="img/mg-lime.webp" alt="" loading="lazy" decoding="async"><span class="vhp-title">ValaTracks</span><span class="vhp-sub">beats &amp; sound kits</span><span class="vhp-big"><b id="vhpWord">Carregando</b><span class="vhp-count" id="vhpCount">000</span></span><span class="vhp-cred">Beats e licenças<br>Catálogo · Vol. 01</span></div>
  <ol class="vhp-menu"><li class="vhp-stage" style="--i:0"><span class="vhp-item" data-state="on" data-text="Mix">Mix</span></li><li class="vhp-stage" style="--i:1"><span class="vhp-item" data-state="next" data-text="Master">Master</span></li><li class="vhp-stage" style="--i:2"><span class="vhp-item" data-state="next" data-text="Prensa">Prensa</span></li><li class="vhp-stage" style="--i:3"><button type="button" class="vhp-item" data-state="next" data-text="Play" id="vhpPlay" disabled>Play</button></li></ol>
  <p class="vhp-hint" aria-hidden="true"><i></i>Arraste o disco pra fazer scratch</p>
  <button type="button" class="vhp-skip" id="vhpSkip">Pular</button>
@@ -951,10 +1096,10 @@ header.top .logo .mgl{height:30px;width:auto}
  <section class="hero fxbg" id="top" data-fx="marble">
   <div class="wrap">
    <div class="w3d" id="w3d" role="img" aria-label="Logo ValaTracks em cromo 3D"><img class="w3d-fb" alt="" width="1400" height="448" data-src="img/wm-chrome.webp"><canvas id="w3dCv" aria-hidden="true"></canvas><p class="w3d-hint mono" aria-hidden="true">ARRASTE PARA GIRAR</p></div>
-   <p class="h3d-kick mono">VALATRACKS · PROD. VALADARES</p>
+   <p class="h3d-kick mono">BEATS · DRUM KITS · SAMPLE PACKS</p>
    <div class="hero-row">
     <div>
-     <h1>Beats de Valadares pra sua próxima faixa.</h1>
+     <h1>Beats da ValaTracks pra sua próxima faixa.</h1>
      <p class="lead">Trap, trap melódico, jersey funk e remixes autorais. Licença clara, Pix ou cartão e entrega automática no seu e-mail.</p>
     </div>
     <div class="ctas">
@@ -966,7 +1111,7 @@ header.top .logo .mgl{height:30px;width:auto}
     <section class="dmp" id="dmp" aria-label="Player ValaTracks">
      <canvas class="dmp-bg" id="dmpBg" aria-hidden="true"></canvas>
      <div class="dmp-in">
-      <div class="dmp-top"><span class="dmp-art" id="dmpArt"></span><div style="min-width:0"><p class="dmp-t" id="dmpT"></p><p class="dmp-a">Valadares · <span id="dmpM"></span></p></div></div>
+      <div class="dmp-top"><span class="dmp-art" id="dmpArt"></span><div style="min-width:0"><p class="dmp-t" id="dmpT"></p><p class="dmp-a">ValaTracks · <span id="dmpM"></span></p></div></div>
       <canvas class="dmp-eq" id="dmpEq" role="slider" tabindex="0" aria-label="Posição da faixa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
       <div class="dmp-c"><span id="dmpCur">0:00</span><div class="dmp-btns"><button class="sk" id="dmpPrev" aria-label="Beat anterior"><canvas data-skip="prev"></canvas></button><button class="dmp-play" id="dmpPlay" aria-label="Tocar"><canvas id="dmpPP"></canvas></button><button class="sk" id="dmpNext" aria-label="Próximo beat"><canvas data-skip="next"></canvas></button></div><span id="dmpDur">0:00</span></div>
      </div>
@@ -1013,6 +1158,7 @@ header.top .logo .mgl{height:30px;width:auto}
     <label class="fld"><span>Gênero</span><select class="in" id="fGenre"><option value="">Todos</option></select></label>
     <label class="fld"><span>Tom</span><select class="in" id="fKey"><option value="">Todos</option></select></label>
     <label class="fld"><span>Ordenar</span><select class="in" id="sort"><option value="new">Últimos lançamentos</option><option value="az">Ordem alfabética</option><option value="bpmu">BPM menor → maior</option><option value="bpmd">BPM maior → menor</option></select></label>
+    <button type="button" class="ftoggle" id="fTog" aria-expanded="false" aria-controls="archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Filtros<b></b></button>
     <div class="views" role="group" aria-label="Visualização">
      <button class="ib" data-view="list" aria-pressed="true" aria-label="Lista compacta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
      <button class="ib" data-view="exp" aria-pressed="false" aria-label="Lista expandida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 9h10M4 15h16M4 19h10"/></svg></button>
@@ -1119,19 +1265,19 @@ header.top .logo .mgl{height:30px;width:auto}
 
  <section class="band fxbg" id="spotify" data-fx="beams">
   <div class="wrap sp-wrap">
-   <div><h2>Valadares no Spotify</h2><p class="mute" style="margin-top:14px;max-width:44ch">Ouça os lançamentos do produtor e siga o perfil pra não perder nenhum drop.</p><a class="sp-open" id="spOpen" href="#spotify">Seguir no Spotify</a><p class="note" style="margin-top:14px">Link do perfil entra aqui assim que você mandar.</p></div>
+   <div><h2>ValaTracks no Spotify</h2><p class="mute" style="margin-top:14px;max-width:44ch">Ouça os lançamentos da ValaTracks e siga o perfil pra não perder nenhum drop.</p><a class="sp-open" id="spOpen" href="#spotify">Seguir no Spotify</a><p class="note" style="margin-top:14px">Link do perfil entra aqui assim que você mandar.</p></div>
    <div class="sp" id="sp">
     <div class="sp-glow" aria-hidden="true"></div>
     <div class="sp-pad">
-     <div class="sp-top"><div class="sp-ic"><img src="img/mg-lime.webp" alt="" width="34" height="30" loading="lazy" decoding="async"></div><div><b class="sp-name">Spotify</b><span class="sp-tag">Valadares · ValaTracks</span></div><a class="sp-go" id="spGo" href="#spotify" aria-label="Abrir perfil no Spotify (link em breve)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a></div>
-     <p class="sp-desc">Beats, lançamentos e playlists do Valadares. Toque para ouvir.</p>
+     <div class="sp-top"><div class="sp-ic"><img src="img/mg-lime.webp" alt="" width="34" height="30" loading="lazy" decoding="async"></div><div><b class="sp-name">Spotify</b><span class="sp-tag">ValaTracks</span></div><a class="sp-go" id="spGo" href="#spotify" aria-label="Abrir perfil no Spotify (link em breve)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></a></div>
+     <p class="sp-desc">Beats, lançamentos e playlists da ValaTracks. Toque para ouvir.</p>
      <div class="sp-line"></div>
     </div>
     <div class="sp-cover"><span class="art" id="spArt"></span><div class="sp-ov"><button class="sp-big" id="spBig" aria-label="Tocar"></button><div class="sp-acts"><button class="sp-sm" id="spFav" aria-label="Favoritar" aria-pressed="false"></button></div></div></div>
     <div class="sp-eq" id="spEq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="sp-bar">
      <div class="sp-prog" id="spProg" role="slider" tabindex="0" aria-label="Posição da faixa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="spProgI"></i></div>
-     <div class="sp-meta"><div style="min-width:0"><b id="spT"></b><span id="spA">Valadares</span></div><span class="mono mute" id="spTime">0:00 / 0:00</span></div>
+     <div class="sp-meta"><div style="min-width:0"><b id="spT"></b><span id="spA">ValaTracks</span></div><span class="mono mute" id="spTime">0:00 / 0:00</span></div>
      <div class="sp-ctl"><div class="sp-btns"><button class="ib" id="spPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="sp-play" id="spPlay" aria-label="Tocar"></button><button class="ib" id="spNext" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
       <label class="sp-vol"><span class="sr">Volume</span><input type="range" id="spVol" min="0" max="1" step=".02" aria-label="Volume"></label></div>
     </div>
@@ -1195,7 +1341,7 @@ header.top .logo .mgl{height:30px;width:auto}
      <div class="summary" id="bSum"></div>
      <label class="chk"><input type="checkbox" name="consent" required><span>Autorizo o contato pelo e-mail ou WhatsApp informados para tratar deste orçamento. <span class="req">*</span></span></label>
     </fieldset>
-    <div class="navf"><button type="button" class="btn" id="bBack">Voltar</button><button type="submit" class="btn ink" id="bNext">Continuar</button></div>
+    <div class="navf"><button type="button" class="btn" id="bBack">Voltar</button><button type="submit" class="btn acc" id="bNext">Continuar</button></div>
     <p class="note" id="bErr" role="alert"></p>
    </form>
   </div>
@@ -1239,7 +1385,7 @@ header.top .logo .mgl{height:30px;width:auto}
   <div class="wrap">
    <div class="sec-h"><h2>Por trás do som</h2></div>
    <div class="ph">
-    <div><p style="font-size:18px;max-width:46ch">Aqui entram a foto, a história, o processo criativo e os trabalhos publicados do Valadares.</p><p class="note">Espaço reservado. Sem conteúdo real, a seção não vai ao ar; nada aqui será inventado.</p></div>
+    <div><p style="font-size:18px;max-width:46ch">Aqui entram a foto, a história, o processo criativo e os trabalhos publicados da ValaTracks.</p><p class="note">Espaço reservado. Sem conteúdo real, a seção não vai ao ar; nada aqui será inventado.</p></div>
     <ul><li>Retrato e fotos de estúdio</li><li>Biografia curta e influências</li><li>Créditos e lançamentos com link</li><li>Artistas atendidos, com autorização</li></ul>
    </div>
   </div>
@@ -1259,15 +1405,22 @@ header.top .logo .mgl{height:30px;width:auto}
   <div class="vf-col vf-w" style="--d:.24s"><h3>Ouça</h3><ul><li><a href="#spotify">Spotify</a></li><li><a href="#processo">Como nasce um beat</a></li><li><a href="#top" class="vf-up">Voltar ao topo ↑</a></li></ul></div>
  </div>
  <div class="vf-mark vf-w" style="--d:.3s"><img src="img/wm-black.svg" alt="ValaTracks" width="1400" height="448" loading="lazy"></div>
- <div class="vf-legal"><span>© 2026 ValaTracks · prod. Valadares</span><span>Beats, drum kits e sample packs autorais</span></div>
-<div class="vfg" id="vfg" aria-hidden="true"><svg viewBox="0 0 1271 599" preserveAspectRatio="none" fill="none"><defs><linearGradient id="vfgG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#080807"/><stop offset="0.16" stop-color="#1d2600"/><stop offset="0.3" stop-color="#5c7700"/><stop offset="0.45" stop-color="#9fd000"/><stop offset="0.58" stop-color="#C6FA05"/><stop offset="0.72" stop-color="#e4ff7a"/><stop offset="0.86" stop-color="#F1F0ED"/><stop offset="1" stop-color="#F1F0ED00"/></linearGradient><filter id="vfgB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="15"/></filter></defs><rect x="0.0" y="276.1" width="173.7" height="322.9" fill="url(#vfgG)" filter="url(#vfgB)"/><rect x="141.2" y="196.9" width="173.7" height="402.1" fill="url(#vfgG)" filter="url(#vfgB)"/><rect x="282.4" y="123.8" width="173.7" height="475.2" fill="url(#vfgG)" filter="url(#vfgB)"/><rect x="423.7" y="59.3" width="173.7" height="539.7" fill="url(#vfgG)" filter="url(#vfgB)"/><rect x="564.9" y="12.0" width="173.7" height="587.0" fill="url(#vfgG)" filter="url(#vfgB)"/><rect x="706.1" y="59.3" width="173.7" height="539.7" fill="url(#vfgG)" filter="url(#vfgB)"/><rect x="847.3" y="123.8" width="173.7" height="475.2" fill="url(#vfgG)" filter="url(#vfgB)"/><rect x="988.6" y="196.9" width="173.7" height="402.1" fill="url(#vfgG)" filter="url(#vfgB)"/><rect x="1129.8" y="276.1" width="173.7" height="322.9" fill="url(#vfgG)" filter="url(#vfgB)"/></svg></div>
+ <div class="vf-legal"><span>© 2026 ValaTracks</span><span>Beats, drum kits e sample packs autorais</span></div>
+<div class="vfg" id="vfg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
 </footer>
 
+<nav class="tabbar" id="tabbar" aria-label="Navegação do app">
+ <a href="#top" data-sec="top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6h-6v6H4z"/></svg><span>Início</span></a>
+ <a href="#archive" data-sec="archive" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Buscar</span></a>
+ <a href="#estilos" data-sec="estilos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/></svg><span>Estilos</span></a>
+ <a href="#store" data-sec="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 7h16v13H4zM8 7V4h8v3"/></svg><span>Kits</span></a>
+ <button type="button" id="tabCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 7h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Carrinho</span><b class="tct" id="tabCt" hidden>0</b></button>
+</nav>
 <div id="player" aria-label="Player">
  <div class="mini-prog" aria-hidden="true"><i id="miniProg"></i></div>
  <button class="pl-l" id="plOpen" aria-label="Abrir player">
   <span class="art" id="plArt"></span>
-  <span style="min-width:0"><span class="pl-t" id="plT">—</span><span class="sub">Valadares · <span id="plM"></span></span></span>
+  <span style="min-width:0"><span class="pl-t" id="plT">—</span><span class="sub">ValaTracks · <span id="plM"></span></span></span>
  </button>
  <div class="pl-c">
   <button class="ib" id="plShuf" aria-pressed="false" aria-label="Aleatório"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h4v4M4 20 20 4M20 16v4h-4M15 15l5 5M4 4l5 5"/></svg></button>
@@ -1496,7 +1649,8 @@ function drawWave(c,peaks,prog,played){
  const x=c.getContext('2d');x.clearRect(0,0,W,H);
  if(!peaks){x.fillStyle='#303030';x.fillRect(0,Math.round(H/2),W,Math.max(1,dpr));return}
  const bw=Math.max(2*dpr,Math.round(W/260)),gap=Math.max(1,Math.round(bw*.5)),n=Math.floor(W/(bw+gap)),per=peaks.length/n;
- for(let i=0;i<n;i++){let m=0;for(let j=Math.floor(i*per),e=Math.floor((i+1)*per);j<e;j++)if(peaks[j]>m)m=peaks[j];const h=Math.max(dpr,m*H*.94);x.fillStyle=(i+.5)/n<prog?played:'#3b3b3b';x.fillRect(i*(bw+gap),(H-h)/2,bw,h)}
+ const px=prog*W,sc=c._scrub;for(let i=0;i<n;i++){let m=0;for(let j=Math.floor(i*per),e=Math.floor((i+1)*per);j<e;j++)if(peaks[j]>m)m=peaks[j];let h=Math.max(dpr,m*H*.94);const bx=i*(bw+gap);if(sc){const dd=Math.abs(bx+bw/2-px)/W;h*=1+.22*Math.max(0,1-dd*14)}h=Math.min(H,h);const y=(H-h)/2;x.fillStyle='#3b3b3b';x.fillRect(bx,y,bw,h);if(bx<px){x.fillStyle=played;x.fillRect(bx,y,Math.min(bw,px-bx),h)}}
+ if(sc){x.fillStyle='#F1F0ED';x.fillRect(Math.round(px-dpr),0,2*dpr,H)}
 }
 function paintId(id){$$(`canvas[data-wave="${id}"]`).forEach(c=>{const b=BY[id],r=b._r,cur=P.id===id&&r;drawWave(c,r&&r.peaks,cur?pos()/r.buf.duration:0,c.dataset.col||(c.closest('.light')?'#0b0b0a':'#F3F1EB'))});if(P.id===id)paintPlayer()}
 const ro=new ResizeObserver(es=>es.forEach(e=>{const id=e.target.dataset.wave;if(id)paintId(id);else if(e.target.id==='scope')scopeDraw();else if(e.target.id==='plWave')paintPlayer()}));
@@ -1530,9 +1684,10 @@ function loop(){cancelAnimationFrame(raf);const f=()=>{if(P.id&&BY[P.id]._r)pain
 /* ---------- player UI ---------- */
 const plEl=$('#player'),fp=$('#fp');
 function showPlayer(){if(!plEl.classList.contains('show')){plEl.classList.add('show');document.documentElement.style.setProperty('--pb',(plEl.offsetHeight||76)+'px')}}
-function paintPlayer(){const b=BY[P.id];if(!b)return;const r=b._r,d=r?r.buf.duration:durOf(b),p=pos(),pr=d?p/d:0;
- drawWave($('#plWave'),r&&r.peaks,pr,'#C7FF38');$('#plCur').textContent=fmt(p);$('#plDur').textContent=fmt(d);$('#miniProg').style.width=(pr*100)+'%';
- if(fp.classList.contains('open')){drawWave($('#fpWave'),r&&r.peaks,pr,'#C7FF38');$('#fpCur').textContent=fmt(p);$('#fpDur').textContent=fmt(d)}
+function paintPlayer(){const b=BY[P.id];if(!b)return;const r=b._r,d=r?r.buf.duration:durOf(b),sc=P.scrub,p=sc?sc.f*d:pos(),pr=d?p/d:0;
+ const sm=c=>{if(c._scrub||c._dv==null||Math.abs(pr-c._dv)>.5){c._dv=pr}else{c._dv+=(pr-c._dv)*.35;if(Math.abs(pr-c._dv)>.0005)requestAnimationFrame(()=>paintPlayer())}return c._dv};
+ drawWave($('#plWave'),r&&r.peaks,sm($('#plWave')),'#C7FF38');$('#plCur').textContent=fmt(p);$('#plDur').textContent=fmt(d);$('#miniProg').style.width=(pr*100)+'%';
+ if(fp.classList.contains('open')){drawWave($('#fpWave'),r&&r.peaks,sm($('#fpWave')),'#C7FF38');$('#fpCur').textContent=fmt(p);$('#fpDur').textContent=fmt(d)}
  ['#plWave','#fpWave'].forEach(s=>{const c=$(s);c.setAttribute('aria-valuenow',Math.round(pr*100));c.setAttribute('aria-valuetext',fmt(p)+' de '+fmt(d))})}
 function sync(){
  $$('[data-play]').forEach(btn=>{const id=btn.dataset.play,on=P.id===id&&P.on,busy=P.busy===id;btn.classList.toggle('on',on);btn.classList.toggle('busy',busy);btn.innerHTML=on?I.pause:I.play;const n=BY[id]?BY[id].name:'';btn.setAttribute('aria-label',(on?'Pausar ':'Tocar ')+n);btn.setAttribute('aria-pressed',on)});
@@ -1546,7 +1701,7 @@ function sync(){
  paintPlayer();if(!P.on)cancelAnimationFrame(raf),loop();
  try{navigator.mediaSession.playbackState=P.on?'playing':'paused'}catch(e){}
 }
-function media(){try{const b=BY[P.id];navigator.mediaSession.metadata=new MediaMetadata({title:b.name,artist:'Valadares',album:b.isPack?'Sound store':b.genre});
+function media(){try{const b=BY[P.id];navigator.mediaSession.metadata=new MediaMetadata({title:b.name,artist:'ValaTracks',album:b.isPack?'Sound store':b.genre});
  navigator.mediaSession.setActionHandler('play',()=>{if(!P.on)playId(P.id)});navigator.mediaSession.setActionHandler('pause',pause);navigator.mediaSession.setActionHandler('nexttrack',()=>next());navigator.mediaSession.setActionHandler('previoustrack',prev);navigator.mediaSession.setActionHandler('seekto',e=>seek(e.seekTime))}catch(e){}}
 $('#plPlay').onclick=$('#fpPlay').onclick=()=>P.id&&playId(P.id);
 $('#plNext').onclick=$('#fpNext').onclick=()=>next();
@@ -1558,11 +1713,23 @@ $('#plFav').onclick=$('#fpFav').onclick=()=>P.id&&toggleFav(P.id);
 $('#plBuy').onclick=$('#fpBuy').onclick=()=>{if(!P.id)return;fp.classList.contains('open')&&closeFp();BY[P.id].isPack?addPack(P.id):openLic(P.id)};
 $('#plQueue').onclick=$('#fpQueue').onclick=openQueue;
 let fpLast=null;
-$('#plOpen').onclick=()=>{if(matchMedia('(max-width:760px)').matches&&P.id){fpLast=document.activeElement;fp.classList.add('open');sync();setTimeout(()=>{paintPlayer();$('#fpClose').focus()},60)}};
-const closeFp=()=>{fp.classList.remove('open');fpLast&&fpLast.focus()};
+$('#plOpen').onclick=()=>{if(matchMedia('(max-width:760px)').matches&&P.id){fpLast=document.activeElement;fp.classList.add('open');document.documentElement.classList.add('fp-lock');sync();setTimeout(()=>{paintPlayer();$('#fpClose').focus({preventScroll:true})},60)}};
+const closeFp=()=>{fp.style.transform='';fp.classList.remove('open');document.documentElement.classList.remove('fp-lock');if(fpLast)try{fpLast.focus({preventScroll:true})}catch(e){}};
+/* arrastar para baixo fecha o player (como nos apps do iPhone) */
+(()=>{let y0=0,dy=0,t0=0,drag=false,ok=false;
+ fp.addEventListener('touchstart',e=>{if(!fp.classList.contains('open')||e.touches.length>1)return;ok=fp.scrollTop<=0&&!e.target.closest('canvas,input');y0=e.touches[0].clientY;dy=0;t0=performance.now();drag=false},{passive:true});
+ fp.addEventListener('touchmove',e=>{if(!ok)return;dy=e.touches[0].clientY-y0;if(!drag&&dy>8){drag=true;fp.classList.add('fp-drag')}if(drag){if(e.cancelable)e.preventDefault();const d=dy>0?dy:dy*.2;fp.style.transform=`translateY(${Math.max(0,d)}px)`}},{passive:false});
+ const end=()=>{if(!drag){ok=false;return}drag=false;ok=false;fp.classList.remove('fp-drag');const v=dy/Math.max(1,performance.now()-t0);if(dy>Math.min(160,innerHeight*.22)||v>.6){fp.style.transform=`translateY(${dy}px)`;requestAnimationFrame(()=>{fp.style.transform='';closeFp()})}else fp.style.transform=''};
+ fp.addEventListener('touchend',end);fp.addEventListener('touchcancel',end)})();
 $('#fpClose').onclick=closeFp;
 function seekable(c,getId){const go=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,id=getId();if(!id)return;const b=BY[id];if(P.id===id&&b._r)seek(x*b._r.buf.duration);else playId(id,x*durOf(b),currentQueue(id))};
- c.addEventListener('pointerdown',e=>{go(e);const mv=ev=>go(ev),up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+ c.style.touchAction='none';
+ c.addEventListener('pointerdown',e=>{const id=getId();if(!id)return;if(id!==P.id||!BY[id]._r){go(e);return}e.preventDefault();
+  const fr=ev=>{const r=c.getBoundingClientRect();return Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width))};
+  c._scrub=true;P.scrub={f:fr(e)};c.classList.add('scrub');paintPlayer();
+  const mv=ev=>{P.scrub.f=fr(ev);paintPlayer()},up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+   const f=P.scrub?P.scrub.f:fr(ev);c._scrub=false;c.classList.remove('scrub');c._dv=f;P.scrub=null;const b=BY[P.id];if(b&&b._r)seek(f*b._r.buf.duration);paintPlayer()};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
  c.addEventListener('keydown',e=>{const id=getId();if(id!==P.id)return;if(e.key==='ArrowRight'){seek(pos()+5);e.preventDefault()}if(e.key==='ArrowLeft'){seek(pos()-5);e.preventDefault()}})}
 seekable($('#plWave'),()=>P.id);seekable($('#fpWave'),()=>P.id);
 ro.observe($('#plWave'));
@@ -1600,7 +1767,7 @@ function openLic(id,pre){
  <h3 style="margin:24px 0 8px;font-size:17px">Comparação de direitos</h3>
  <div class="scroll"><table class="lt">${licTable()}</table></div>
  <p class="note">Condições demonstrativas. <button class="btn" style="min-height:36px;padding:0 10px;margin-top:8px" id="seeContract">Ver minuta do contrato</button></p>`;
- const foot=`<span class="price" id="licP" style="margin-right:auto"></span><button class="btn" id="licAdd">Adicionar ao carrinho</button><button class="btn acc" id="licBuy">Comprar agora</button>`;
+ const foot=`<div class="lic-tot"><span class="mute">Total</span><span class="price" id="licP"></span></div><div class="lic-act"><button class="btn" id="licAdd">Adicionar ao carrinho</button><button class="btn acc" id="licBuy">Comprar agora</button></div>`;
  openSheet('Escolha sua licença',body,foot);
  const sel=()=>($('input[name=lic]:checked',sheet)||{}).value;
  const upd=()=>{const l=LIC.find(x=>x.id===sel());$('#licP').textContent=l?brl(l.price):'';$('#licAdd').disabled=$('#licBuy').disabled=!l};upd();
@@ -1619,7 +1786,7 @@ function openContract(id,lic){const b=BY[id],l=LIC.find(x=>x.id===lic)||LIC[1];
  openSheet('Minuta do contrato',`<div class="contract"><p><b>Modelo demonstrativo.</b> O texto definitivo é aprovado pelo produtor e revisado juridicamente. Cada pedido guarda uma cópia imutável da versão comprada.</p>
  <p><b>Objeto:</b> licença ${esc(l.name)} ${l.excl?'exclusiva':'não exclusiva'} do instrumental “${esc(b.name)}” (${esc(b.no)}), versão de termos v1.0.</p>
  <p><b>Arquivos:</b> ${esc(l.files)}.</p><p><b>Distribuição:</b> ${esc(l.streams)} streams; clipes: ${esc(l.clips)}; apresentações: ${esc(l.shows)}; uso audiovisual: ${esc(l.av)}.</p>
- <p><b>Créditos:</b> “prod. Valadares” obrigatório nos títulos e descrições.</p>
+ <p><b>Créditos:</b> “prod. ValaTracks” obrigatório nos títulos e descrições.</p>
  <p><b>Autoria:</b> o produtor mantém a autoria do instrumental; divisão de publishing e royalties conforme anexo.${l.excl?' A exclusividade não transfere automaticamente os direitos autorais; licenças vendidas antes continuam válidas.':''}</p>
  <p><b>Restrições:</b> proibido revender ou redistribuir o instrumental isolado; registro em Content ID somente nos termos do contrato.</p></div>`,`<button class="btn" id="ctBack">Voltar às licenças</button>`);
  $('#ctBack').onclick=()=>openLic(id,lic)}
@@ -1996,9 +2163,9 @@ const dcBurn=(()=>{const box=document.getElementById('dcbg');if(!box)return null
  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
  matchMedia('(min-width:761px)').addEventListener('change',()=>set(false))})();
 
-/* ---------- rodapé: o brilho cresce do chão nos últimos 42vh de rolagem ---------- */
-(()=>{const el=document.getElementById('vfg');if(!el)return;const de=document.documentElement;let raf=0;
- const m=()=>{raf=0;const h=el.offsetHeight||1,left=de.scrollHeight-innerHeight-scrollY,t=Math.max(0,Math.min(1,(h-left)/h));el.style.transform=`scaleY(${t.toFixed(4)})`;el.style.visibility=t>0?'visible':'hidden'};
+/* ---------- rodapé: a aurora sobe conforme o rodapé aparece ---------- */
+(()=>{const el=document.getElementById('vfg'),ft=document.getElementById('rodape');if(!el||!ft)return;let raf=0;
+ const m=()=>{raf=0;const r=ft.getBoundingClientRect(),vh=innerHeight,t=Math.max(0,Math.min(1,(vh-r.top)/Math.max(1,Math.min(r.height,vh))));el.style.setProperty('--p',(t*t*(3-2*t)).toFixed(3))};
  const q=()=>{if(!raf)raf=requestAnimationFrame(m)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);m()})();
 
 /* ---------- capas do catálogo: carrossel com bordas derretendo (porte do Edge Blur Carousel, de Cycloto) ---------- */
@@ -2046,7 +2213,7 @@ float fx=p.x/uRes.x,fy=p.y/uRes.y;col*=smoothstep(0.,max(uFadeY,.0001),fy)*smoot
   gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);const f=(n,v)=>gl.uniform1f(U[n],v);
   gl.uniform2f(U.uRes,w,h);gl.uniform2f(U.uCard,cardW*dpr,cardH*dpr);gl.uniform2f(U.uGrid,atlas.cols,atlas.rows);f('uPos',pos);f('uStep',step*dpr);f('uRadius',Math.min(O.radius,cardW/2,cardH/2)*dpr);f('uCount',N);
   f('uBlur',O.blur*dpr);f('uStretch',O.stretch/100);f('uSmear',O.smear/100);f('uRainbow',O.rainbow/100);f('uFade',O.fade/100);f('uFadeY',O.fadeY/100);f('uReflect',O.reflect?1:0);f('uRGap',10*dpr);f('uTime',t/1000);f('uWobble',RED?0:O.wobble/100);
-  f('uEdge',W/2*dpr);f('uStart',Math.min(.85,cardW*.5/Math.max(1,W/2)+.02));f('uYOff',(O.reflect?-cardH*.08:0)*dpr);gl.uniform1i(U.uTex,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+  f('uEdge',W/2*dpr);f('uStart',Math.min(.85,cardW*.5/Math.max(1,W/2)+.02));f('uYOff',(O.reflect?-cardH*.16:0)*dpr);gl.uniform1i(U.uTex,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
  let vis=false,raf=0;const loop=t=>{raf=0;if(!vis)return;if(dirty||!RED){draw(t);dirty=false}raf=requestAnimationFrame(loop)};const kick=()=>{if(vis&&!raf)raf=requestAnimationFrame(loop);else if(!vis){dirty=true;requestAnimationFrame(t=>draw(t))}};
  const setPos=v=>{pos=v;dirty=true;cap();if(!gl)drawFb();kick()};
  const goTo=(to,fast)=>{target=to;cancelAnimationFrame(tw);arm();if(RED){setPos(to);return}const fr=pos,ms=(fast?Math.min(O.dur,.6):O.dur)*1000,t0=performance.now();const fn=n=>{const t=cl((n-t0)/ms,0,1);setPos(fr+(to-fr)*ease(t));tw=t<1?requestAnimationFrame(fn):0};tw=requestAnimationFrame(fn)};
@@ -2080,6 +2247,41 @@ float fx=p.x/uRes.x,fy=p.y/uRes.y;col*=smoothstep(0.,max(uFadeY,.0001),fy)*smoot
   peak=Math.max(lvl,peak*.94);const n=Math.round(peak*bars.length);
   bars.forEach((b,i)=>{const on=i<n;b.classList.toggle('on',on);b.classList.toggle('hi',on&&i===bars.length-2);b.classList.toggle('pk',on&&i===bars.length-1)})};
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)loop()})();
+
+/* ---------- celular: barra de abas, mini player com gestos, cor da capa ---------- */
+(()=>{const tb=document.getElementById('tabbar'),pl=document.getElementById('player');if(!tb||!pl)return;
+ const mob=()=>matchMedia('(max-width:760px)').matches;
+ document.getElementById('tabCart').onclick=()=>document.getElementById('cartBtn').click();
+ tb.querySelector('[data-search]').addEventListener('click',()=>setTimeout(()=>{const i=document.querySelector('#archive input[type=search],#archive .srch input,#archive input');if(i)i.focus({preventScroll:true})},500));
+ const ct=document.getElementById('tabCt'),cb=document.getElementById('cartBtn');
+ const syncCt=()=>{const m=(cb.getAttribute('aria-label')||'').match(/(\d+)/),n=m?+m[1]:0;ct.textContent=n;ct.hidden=!n};syncCt();new MutationObserver(syncCt).observe(cb,{attributes:true,attributeFilter:['aria-label']});
+ const links=[...tb.querySelectorAll('a[data-sec]')],secs=links.map(a=>document.getElementById(a.dataset.sec)).filter(Boolean);
+ const act=()=>{let cur=links[0],best=-1e9;const y=innerHeight*.35;links.forEach(a=>{const el=document.getElementById(a.dataset.sec);if(!el)return;const t=el.getBoundingClientRect().top;if(t<y&&t>best){best=t;cur=a}});links.forEach(a=>a.classList.toggle('on',a===cur))};
+ let ra=0;addEventListener('scroll',()=>{if(!ra)ra=requestAnimationFrame(()=>{ra=0;act()})},{passive:true});act();
+ /* cor média da capa para o mini player e o player em tela cheia */
+ const cache={};const tint=src=>{if(!src)return;if(cache[src]){apply(cache[src]);return}const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(im,0,0,8,8);const d=x.getImageData(0,0,8,8).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const n=d.length/4,k=.42;const col=`rgb(${r/n*k|0},${g/n*k|0},${b/n*k|0})`;cache[src]=col;apply(col)}catch(e){}};im.src=src};
+ const apply=col=>{pl.style.setProperty('--plbg',col);document.getElementById('fp').style.setProperty('--fpc',col.replace('rgb','rgb').replace(/\d+/g,v=>Math.min(255,v*1.6|0)))};
+ new MutationObserver(()=>{const im=document.querySelector('#plArt img');tint(im&&im.getAttribute('src'))}).observe(document.getElementById('plArt'),{childList:true,subtree:true,attributes:true});
+ /* gestos no mini player: arrastar para cima abre, para os lados troca a faixa */
+ let x0=0,y0=0,dx=0,dy=0,mode='';
+ pl.addEventListener('touchstart',e=>{if(!mob())return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=dy=0;mode=''},{passive:true});
+ pl.addEventListener('touchmove',e=>{if(!mob())return;dx=e.touches[0].clientX-x0;dy=e.touches[0].clientY-y0;if(!mode&&Math.hypot(dx,dy)>10)mode=Math.abs(dx)>Math.abs(dy)?'x':'y';if(mode==='x'){pl.classList.add('swipe');pl.style.transform=`translateX(${dx*.6}px)`;pl.style.opacity=String(1-Math.min(.5,Math.abs(dx)/600))}else if(mode==='y'&&dy<0){pl.classList.add('swipe');pl.style.transform=`translateY(${dy*.35}px)`}},{passive:true});
+ pl.addEventListener('touchend',()=>{if(!mode)return;pl.classList.remove('swipe');pl.style.transform='';pl.style.opacity='';
+  if(mode==='x'&&Math.abs(dx)>70){document.getElementById(dx<0?'plNext':'plPrev').click()}else if(mode==='y'&&dy<-40){document.getElementById('plOpen').click()}mode=''});
+})();
+
+/* ---------- catálogo: botão Filtros no celular ---------- */
+(()=>{const ar=document.getElementById('archive'),t=document.getElementById('fTog');if(!ar||!t)return;
+ t.onclick=()=>{const o=!ar.classList.contains('fopen');ar.classList.toggle('fopen',o);t.setAttribute('aria-expanded',o)};
+ const chk=()=>{const g=document.getElementById('fGenre'),k=document.getElementById('fKey'),so=document.getElementById('sort');ar.classList.toggle('fset',!!((g&&g.value)||(k&&k.value)||(so&&so.value!=='new')))};
+ ar.addEventListener('change',chk);chk()})();
+
+/* ---------- dúvidas: abre/fecha com altura animada e uma aberta por vez ---------- */
+(()=>{const ds=[...document.querySelectorAll('.faq details')];if(!ds.length)return;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ ds.forEach(d=>{const sm=d.querySelector('summary');const body=document.createElement('div');body.className='faq-b';while(sm.nextSibling)body.appendChild(sm.nextSibling);d.appendChild(body);if(d.open)d.classList.add('is-open')});
+ const close=d=>{if(!d.open)return;d.classList.remove('is-open');const b=d.querySelector('.faq-b');if(red){d.open=false;return}const h=b.offsetHeight;const an=b.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:380,easing:'cubic-bezier(.4,0,.2,1)'});an.onfinish=()=>{d.open=false}};
+ const open=d=>{d.open=true;d.classList.add('is-open');if(red)return;const b=d.querySelector('.faq-b'),h=b.scrollHeight;b.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:460,easing:'cubic-bezier(.2,.8,.2,1)'})};
+ ds.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();if(d.open)close(d);else{ds.forEach(o=>o!==d&&close(o));open(d)}}))})();
 
 /* ---------- logo 3D: já nasce em 3D (sem imagem antes); imagem só se o aparelho não tiver WebGL ---------- */
 (()=>{const st=document.getElementById('w3d'),cv=document.getElementById('w3dCv');if(!st||!cv)return;
@@ -2195,7 +2397,7 @@ function scene(c,s,lt){c.save();const out=S(lt,5.45,5.98);c.globalAlpha=1-eIO(ou
   NT.forEach(([st,row,len],i)=>{const d=.5+i*.1,p=eB(S(lt,d,d+.6)),a=S(lt,d,d+.3);if(a<=0)return;const x=gx+st*17+1.5,w=len*17-3,hit=px>=x&&px<=x+w;c.globalAlpha=A*a;rr(c,x,gy+row*22+3,Math.max(2,w*p),16,3);c.fillStyle=hit?LI:'rgba(198,250,5,.62)';c.fill()});
   if(px>0){c.globalAlpha=A;c.fillStyle='rgba(241,240,237,.75)';c.fillRect(px-.75,gy-4,1.5,228)}
  }else{const ein=S(lt,.2,1),mp=eX(ein),im=IM.m;if(im.complete&&im.naturalWidth){const h=118*(.86+.14*mp),w=h*im.naturalWidth/im.naturalHeight;c.save();c.globalAlpha=A*C(ein*1.4);if(mp<.98&&'filter'in c)c.filter=`blur(${((1-mp)*6).toFixed(2)}px)`;c.drawImage(im,311-w/2,128-h/2,w,h);c.restore()}
-  rl(c,'Pronto pra sua voz.',311,236,30,650,IN,S(lt,.55,1.3),0,'center');rl(c,'WAV, stems e licença na hora.',311,264,15,500,MU,S(lt,.85,1.6),0,'center');rl(c,'prod. Valadares',311,300,12,600,LI,S(lt,1.1,1.8),0,'center')}
+  rl(c,'Pronto pra sua voz.',311,236,30,650,IN,S(lt,.55,1.3),0,'center');rl(c,'WAV, stems e licença na hora.',311,264,15,500,MU,S(lt,.85,1.6),0,'center');rl(c,'prod. ValaTracks',311,300,12,600,LI,S(lt,1.1,1.8),0,'center')}
  c.restore()}
 function reel(c,t){bg(c);const s=t<6?0:t<12?1:t<18?2:3;scene(c,s,t-CH[s].s)}
 function pts(o,N){const L=48.5-o,T=55.5-o,R=670.5+o,B=406.5+o,r=21+o,W=R-L-2*r,H=B-T-2*r,A=Math.PI*r/2,P=2*W+2*H+4*A,out=[];for(let i=0;i<N;i++){let s=P*i/N,x,y,a;if(s<W){x=L+r+s;y=T}else if((s-=W)<A){a=-Math.PI/2+s/r;x=R-r+r*Math.cos(a);y=T+r+r*Math.sin(a)}else if((s-=A)<H){x=R;y=T+r+s}else if((s-=H)<A){a=s/r;x=R-r+r*Math.cos(a);y=B-r+r*Math.sin(a)}else if((s-=A)<W){x=R-r-s;y=B}else if((s-=W)<A){a=Math.PI/2+s/r;x=L+r+r*Math.cos(a);y=B-r+r*Math.sin(a)}else if((s-=A)<H){x=L;y=B-r-s}else{s-=H;a=Math.PI+s/r;x=L+r+r*Math.cos(a);y=T+r+r*Math.sin(a)}out.push([x,y])}return out}
@@ -2250,7 +2452,7 @@ $('#mart').innerHTML=ALB.map(a=>{const c=BY[a.cover];return`<article class="ma" 
 const maTip=$('#maTip');
 $('#mart').addEventListener('click',e=>{const p=e.target.closest('[data-albplay]');if(p){const a=ALB.find(x=>x.id===p.dataset.albplay),inA=a.q.includes(P.id);if(inA)playId(P.id);else playId(a.q[0],0,a.q);return}
  const q=e.target.closest('[data-albq]');if(q){const a=ALB.find(x=>x.id===q.dataset.albq);openSheet(a.name,a.q.map(id=>{const b=BY[id];return`<div class="qrow tile" data-id="${id}"><button class="pb" data-play="${id}"></button><span class="art">${art(b)}</span><div><b>${esc(b.name)}</b><span class="sub">${esc(b.genre)} · ${b.bpm} BPM · ${esc(b.key)}</span></div><button class="btn acc" data-buy="${id}" style="min-height:38px;padding:0 12px">Licenciar</button></div>`}).join(''),`<button class="btn acc" id="albAll" style="flex:1">Tocar o álbum</button>`);$('#albAll').onclick=()=>playId(a.q[0],0,a.q);sync()}});
-$('#mart').addEventListener('pointermove',e=>{const m=e.target.closest('.ma-cov');if(!m||e.pointerType!=='mouse'){maTip.classList.remove('on');return}const a=ALB.find(x=>x.id===m.dataset.albplay);maTip.innerHTML=`<b>${esc(a.kind==='Beat tape'?'Valadares':'ValaTracks')}</b>  •  ${esc(a.name)}`;let x=e.clientX+20,y=e.clientY-50;const w=maTip.offsetWidth||260;if(x+w>innerWidth)x=e.clientX-w-20;if(y<0)y=e.clientY+20;maTip.style.left=x+'px';maTip.style.top=y+'px';maTip.classList.add('on')});
+$('#mart').addEventListener('pointermove',e=>{const m=e.target.closest('.ma-cov');if(!m||e.pointerType!=='mouse'){maTip.classList.remove('on');return}const a=ALB.find(x=>x.id===m.dataset.albplay);maTip.innerHTML=`<b>ValaTracks</b>  •  ${esc(a.name)}`;let x=e.clientX+20,y=e.clientY-50;const w=maTip.offsetWidth||260;if(x+w>innerWidth)x=e.clientX-w-20;if(y<0)y=e.clientY+20;maTip.style.left=x+'px';maTip.style.top=y+'px';maTip.classList.add('on')});
 $('#mart').addEventListener('pointerleave',()=>maTip.classList.remove('on'));
 (function maLoop(){$$('.ma').forEach(el=>{const a=ALB.find(x=>x.id===el.dataset.alb),on=P.on&&a.q.includes(P.id);if(el.classList.contains('on')!==on){el.classList.toggle('on',on);$('.ma-pp',el).innerHTML=on?I.pause:I.play}else if(!$('.ma-pp',el).innerHTML)$('.ma-pp',el).innerHTML=I.play});requestAnimationFrame(maLoop)})();
 
@@ -2301,7 +2503,7 @@ function renderBeatPage(slug){
  el.innerHTML=`<a class="back" href="#archive">${I.back} Catálogo</a>
  <div class="bv" style="margin-top:12px"><span class="art">${art(b)}</span><div>
   <span class="mono mute">${b.no} · lançado em ${new Date(b.date+'T12:00').toLocaleDateString('pt-BR')}</span>
-  <h1>${esc(b.name)}</h1><p class="mute">prod. Valadares</p>
+  <h1>${esc(b.name)}</h1><p class="mute">prod. ValaTracks</p>
   <div class="bvw"><canvas data-wave="${b.id}" data-seek="${b.id}" aria-label="Waveform de ${esc(b.name)}"></canvas></div>
   <div class="bacts"><button class="pb" data-play="${b.id}" style="width:56px;height:56px"></button><button class="btn acc" data-buy="${b.id}">Licenciar · a partir de ${brl(LIC[0].price)}</button>${favBtn(b.id).replace('ib fv','ib')}<button class="btn" id="share">Copiar link</button></div>
   <div class="facts"><div><span class="lbl">BPM</span><b>${b.bpm}</b></div><div><span class="lbl">Tom</span><b>${esc(keyL(b.key))}</b></div><div><span class="lbl">Duração</span><b>${fmt(durOf(b))}</b></div><div><span class="lbl">Gênero</span><b>${esc(b.genre)}</b></div><div><span class="lbl">Energia</span><b>${b.energy} / 5</b></div></div>
@@ -2414,7 +2616,7 @@ function route(){const h=location.hash.slice(1);let v='home';
  if(fp.classList.contains('open'))closeFp();
  if(v==='beat'){renderBeatPage(h.slice(5));scrollTo(0,0)}
  else if(v==='co'){document.title='Finalizar compra · ValaTracks';renderCheckout();scrollTo(0,0)}
- else{document.title='ValaTracks · Beats de Valadares';const el=h&&document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView());else if(view!=='home'||h==='top')scrollTo(0,0);$$('canvas[data-wave]',$('#v-home')).forEach(c=>paintId(c.dataset.wave))}
+ else{document.title='ValaTracks · Beats da ValaTracks';const el=h&&document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView());else if(view!=='home'||h==='top')scrollTo(0,0);$$('canvas[data-wave]',$('#v-home')).forEach(c=>paintId(c.dataset.wave))}
  view=v}
 addEventListener('hashchange',route);
 
@@ -2506,7 +2708,7 @@ frag=vec4(clamp(col,0.,1.),1.);}`;
   const rR=lay.rl*.925,rF=Math.max(9,lay.u*.022),S=rR*2+40;svg.setAttribute('width',S);svg.setAttribute('height',S);svg.setAttribute('viewBox',`${-rR-20} ${-rR-20} ${S} ${S}`);svg.style.left=(lay.sx-rR-20)+'px';svg.style.top=(lay.sy-rR-20)+'px';
   $('#vhpRp').setAttribute('d',`M ${-rR} 0 A ${rR} ${rR} 0 1 1 ${rR} 0 A ${rR} ${rR} 0 1 1 ${-rR} 0`);
   const c1=$('#vhpC1');c1.setAttribute('r',lay.rl*.985);c1.setAttribute('stroke-width',lay.u*.012);c1.setAttribute('stroke-dasharray',`${lay.u*.006} ${lay.u*.0135}`);$('#vhpC2').setAttribute('r',rR-rF*.95);
-  const rt=$('#vhpRt');rt.parentNode.setAttribute('font-size',rF);const rtx='Lado A  ·  33⅓ RPM  ·  Estéreo  ·  ValaTracks  ·  prod. Valadares  ·  2026  ·  ';rt.textContent=rtx+rtx+rtx;
+  const rt=$('#vhpRt');rt.parentNode.setAttribute('font-size',rF);const rtx='Lado A  ·  33⅓ RPM  ·  Estéreo  ·  ValaTracks  ·  2026  ·  ';rt.textContent=rtx+rtx+rtx;
   lab.dataset.align=lay.portrait?'center':'start';Object.assign(lab.style,{left:lay.tx+'px',top:lay.ty+'px',fontSize:lay.ts+'px',maxWidth:lay.tw+'px'});
   menu.style.fontSize=lay.fs+'px';stagesEl.forEach((s,i)=>{s.style.left=(lay.mx+i*lay.dx)+'px';s.style.top=(lay.my+i*lay.dy)+'px'})}
  place();const ro=new ResizeObserver(place);ro.observe(intro);

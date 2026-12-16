@@ -1144,6 +1144,19 @@ html.lenis,html.lenis body{height:auto}
  html{scroll-padding-top:0}
  .hero{padding-top:72px}
 }
+
+/* player em tela cheia: controles centralizados, favorito à esquerda e fila à direita (como no Spotify) */
+.fp-c{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;column-gap:clamp(14px,6vw,30px)}
+.fp-c #fpFav{grid-column:1;grid-row:1;justify-self:start}
+.fp-c #fpPrev{grid-column:2;grid-row:1}
+.fp-c #fpPlay{grid-column:3;grid-row:1}
+.fp-c #fpNext{grid-column:4;grid-row:1}
+.fp-c .fp-q{grid-column:5;grid-row:1;justify-self:end}
+.fp-c .ib svg{width:26px;height:26px}
+.fp-c #fpFav svg{width:24px;height:24px}
+.fp-c #fpFav[aria-pressed=true]{color:var(--acc)}
+.fp-c #fpRep[aria-pressed=true]{color:var(--acc)}
+@media(max-width:760px){#sheet::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:rgba(241,240,237,.25);margin:8px auto 0}}
 </style>
 </head>
 <body>
@@ -1554,7 +1567,7 @@ html.lenis,html.lenis body{height:auto}
  <div class="fp-t"><h2 id="fpT"></h2><p class="mute mono" id="fpM"></p></div>
  <div class="fp-w"><canvas id="fpWave" role="slider" tabindex="0" aria-label="Posição da faixa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas></div>
  <div style="display:flex;justify-content:space-between" class="mono mute"><span id="fpCur">0:00</span><span id="fpDur">0:00</span></div>
- <div class="fp-c"><button class="ib" id="fpPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pb" id="fpPlay" aria-label="Tocar"></button><button class="ib" id="fpNext" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button><button class="ib" id="fpFav" aria-pressed="false" aria-label="Favoritar"></button></div>
+ <div class="fp-c"><button class="ib" id="fpPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pb" id="fpPlay" aria-label="Tocar"></button><button class="ib" id="fpNext" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button><button class="ib" id="fpFav" aria-pressed="false" aria-label="Favoritar"></button><button class="ib fp-q" id="fpRep" aria-pressed="false" aria-label="Repetir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg></button></div>
  <button class="btn acc" id="fpBuy" style="margin-top:22px;width:100%">Licenciar este beat</button>
 </div>
 
@@ -1800,7 +1813,7 @@ function sync(){
  const b=BY[P.id];if(!b)return;
  ['#plPlay','#fpPlay'].forEach(s=>{const e=$(s);e.innerHTML=P.on?I.pause:I.play;e.classList.toggle('on',P.on);e.classList.toggle('busy',P.busy===P.id);e.setAttribute('aria-label',P.on?'Pausar':'Tocar')});
  $('#plArt').innerHTML=art(b);$('#fpArt').innerHTML=art(b);$('#plT').textContent=b.name;$('#fpT').textContent=b.name;
- const m=b.isPack?'Demo do pack':`${b.bpm} BPM · ${b.key}`;$('#plM').textContent=m;$('#fpM').textContent=b.isPack?m:`${b.bpm} BPM · ${keyL(b.key)} · ${b.genre}`;
+ const m=b.isPack?'Demo do pack':`${b.bpm} BPM${b.key?' · '+b.key:''}`;$('#plM').textContent=m;$('#fpM').textContent=b.isPack?m:`${b.bpm} BPM · ${keyL(b.key)} · ${b.genre}`;
  const fav=favs.has(P.id);['#plFav','#fpFav'].forEach(s=>{const e=$(s);e.innerHTML=fav?I.heartF:I.heart;e.setAttribute('aria-pressed',fav);e.hidden=!!b.isPack});
  $('#plBuy').textContent=b.isPack?'Comprar':'Licenciar';$('#fpBuy').textContent=b.isPack?'Comprar o pack':'Licenciar este beat';
  paintPlayer();if(!P.on)cancelAnimationFrame(raf),loop();
@@ -1818,7 +1831,7 @@ $('#plFav').onclick=$('#fpFav').onclick=()=>P.id&&toggleFav(P.id);
 $('#plBuy').onclick=$('#fpBuy').onclick=()=>{if(!P.id)return;fp.classList.contains('open')&&closeFp();BY[P.id].isPack?addPack(P.id):openLic(P.id)};
 $('#plQueue').onclick=$('#fpQueue').onclick=openQueue;
 let fpLast=null;
-$('#plOpen').onclick=()=>{if(matchMedia('(max-width:760px)').matches&&P.id){fpLast=document.activeElement;fp.classList.add('open');document.documentElement.classList.add('fp-lock');sync();setTimeout(()=>{paintPlayer();$('#fpClose').focus({preventScroll:true})},60)}};
+$('#plOpen').onclick=()=>{if(matchMedia('(max-width:760px)').matches&&P.id){fpLast=document.activeElement;fp.classList.add('open');document.documentElement.classList.add('fp-lock');sync();setTimeout(()=>{paintPlayer();if(matchMedia('(pointer:fine)').matches)$('#fpClose').focus({preventScroll:true})},60)}};
 const closeFp=()=>{fp.style.transform='';fp.classList.remove('open');document.documentElement.classList.remove('fp-lock');if(fpLast)try{fpLast.focus({preventScroll:true})}catch(e){}};
 /* arrastar para baixo fecha o player (como nos apps do iPhone) */
 (()=>{let y0=0,dy=0,t0=0,drag=false,ok=false;
@@ -1864,7 +1877,7 @@ function licTable(sel){return`<thead><tr><th></th>${LIC.map(l=>`<th>${l.name}</t
 function openLic(id,pre){
  const b=BY[id],inCart=cart.find(i=>i.id===id),cur=pre||(inCart&&inCart.lic)||'premium';
  const ans={};
- const body=`<div class="sh-head"><span class="art">${art(b)}</span><div><b style="font-size:18px">${esc(b.name)}</b><p class="mono mute">${b.bpm} BPM · ${esc(keyL(b.key))} · ${esc(b.genre)}</p></div></div>
+ const body=`<div class="sh-head"><span class="art">${art(b)}</span><div><b style="font-size:18px">${esc(b.name)}</b><p class="mono mute">${b.bpm} BPM${b.key?' · '+esc(keyL(b.key)):''} · ${esc(b.genre)}</p></div></div>
  <fieldset class="lics" id="licF"><legend class="sr">Licença</legend>${LIC.map(l=>{const dis=l.excl&&!b.excl;return`<label class="lic"><input type="radio" name="lic" value="${l.id}" ${l.id===cur&&!dis?'checked':''} ${dis?'disabled':''}><span><b>${l.name}</b><small>${dis?'Exclusividade não oferecida para este beat':esc(l.files)+' · streams: '+esc(l.streams.toLowerCase())}</small></span><span class="price">${brl(l.price)}</span></label>`}).join('')}</fieldset>
  <details class="asst" id="asst"><summary>Qual licença devo escolher?</summary><div class="qa">
   ${[['ex','Quer ser o único a usar este beat?'],['stems','Precisa das trilhas separadas (stems)?'],['wav','Vai mixar profissionalmente (WAV)?'],['big','Espera passar de 10 mil streams ou monetizar clipe?']].map(([k,q])=>`<div class="yn"><span>${q}</span><span class="seg" data-q="${k}"><button type="button" aria-pressed="false" data-v="1">Sim</button><button type="button" aria-pressed="false" data-v="0">Não</button></span></div>`).join('')}
@@ -1934,8 +1947,8 @@ const favBtn=id=>`<button class="ib fv" data-fav="${id}" aria-pressed="${favs.ha
 function renderList(){
  const r=filtered(),w=$('#listWrap');$('#count').textContent=`${r.length} de ${B.length} beats`;
  if(!r.length){w.innerHTML=`<div class="empty"><p style="font-size:18px;color:var(--ink)">Nenhum beat com esses filtros.</p><button class="btn" style="margin-top:14px" id="clr2">Limpar filtros</button></div>`;$('#clr2').onclick=clearF;return}
- if(F.view==='grid')w.innerHTML=`<div class="grid">${r.map(b=>`<div class="tile" data-id="${b.id}"><a class="art" href="#beat-${b.slug}" aria-label="${esc(b.name)}">${art(b)}</a><div style="position:relative;margin-top:-54px;height:54px;display:flex;justify-content:flex-end;padding:0 10px"><button class="pb" data-play="${b.id}"></button></div><a class="nm" href="#beat-${b.slug}">${esc(b.name)}</a><span class="sub">${esc(b.genre)} · ${b.bpm} BPM · ${esc(b.key)}</span><div class="d2">${favBtn(b.id)}<button class="btn acc buy" data-buy="${b.id}">${brl(LIC[0].price)}</button></div></div>`).join('')}</div>`;
- else w.innerHTML=`<ol class="list ${F.view==='exp'?'exp':''}">${r.map(b=>`<li class="row" data-id="${b.id}"><span class="no mono mute">${b.no}</span><button class="pb" data-play="${b.id}"></button><a class="art" href="#beat-${b.slug}" tabindex="-1" aria-hidden="true">${art(b)}</a><span><a class="nm" href="#beat-${b.slug}">${esc(b.name)}</a><span class="sub">${esc(b.genre)} · ${esc(b.mood.join(', '))}<span class="mm"> · ${b.bpm} BPM · ${esc(b.key)}</span></span></span><span class="bpm mono">${b.bpm} BPM</span><span class="key mono">${esc(b.key)}</span><canvas class="mw" data-wave="${b.id}" data-seek="${b.id}" aria-label="Waveform de ${esc(b.name)}, toque para tocar daqui"></canvas><span class="dur mono mute">${fmt(durOf(b))}</span>${favBtn(b.id)}<button class="btn acc buy" data-buy="${b.id}" aria-label="Licenciar ${esc(b.name)}, a partir de ${brl(LIC[0].price)}">${brl(LIC[0].price)}</button><p class="desc">${esc(b.desc)}</p></li>`).join('')}</ol>`;
+ if(F.view==='grid')w.innerHTML=`<div class="grid">${r.map(b=>`<div class="tile" data-id="${b.id}"><a class="art" href="#beat-${b.slug}" aria-label="${esc(b.name)}">${art(b)}</a><div style="position:relative;margin-top:-54px;height:54px;display:flex;justify-content:flex-end;padding:0 10px"><button class="pb" data-play="${b.id}"></button></div><a class="nm" href="#beat-${b.slug}">${esc(b.name)}</a><span class="sub">${esc(b.genre)} · ${b.bpm} BPM${b.key?' · '+esc(b.key):''}</span><div class="d2">${favBtn(b.id)}<button class="btn acc buy" data-buy="${b.id}">${brl(LIC[0].price)}</button></div></div>`).join('')}</div>`;
+ else w.innerHTML=`<ol class="list ${F.view==='exp'?'exp':''}">${r.map(b=>`<li class="row" data-id="${b.id}"><span class="no mono mute">${b.no}</span><button class="pb" data-play="${b.id}"></button><a class="art" href="#beat-${b.slug}" tabindex="-1" aria-hidden="true">${art(b)}</a><span><a class="nm" href="#beat-${b.slug}">${esc(b.name)}</a><span class="sub">${esc(b.genre)} · ${esc(b.mood.join(', '))}<span class="mm"> · ${b.bpm} BPM${b.key?' · '+esc(b.key):''}</span></span></span><span class="bpm mono">${b.bpm} BPM</span><span class="key mono">${esc(b.key)}</span><canvas class="mw" data-wave="${b.id}" data-seek="${b.id}" aria-label="Waveform de ${esc(b.name)}, toque para tocar daqui"></canvas><span class="dur mono mute">${fmt(durOf(b))}</span>${favBtn(b.id)}<button class="btn acc buy" data-buy="${b.id}" aria-label="Licenciar ${esc(b.name)}, a partir de ${brl(LIC[0].price)}">${brl(LIC[0].price)}</button><p class="desc">${esc(b.desc)}</p></li>`).join('')}</ol>`;
  watch(w);sync();
 }
 function clearF(){F.q='';F.genre='';F.key='';F.mood.clear();F.min=60;F.max=200;F.excl=false;F.fav=false;$('#q').value='';$('#fGenre').value='';$('#fKey').value='';$('#bMin').value=60;$('#bMax').value=200;$$('#moodChips .chip,#fExcl,#fFav').forEach(c=>c.setAttribute('aria-pressed','false'));renderList()}
@@ -1952,7 +1965,7 @@ $$('[data-view]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.view===F.v
 
 /* ---------- hero + drops ---------- */
 const FEAT=B[0];
-$('#feat').innerHTML=`<a class="art" href="#beat-${FEAT.slug}" aria-label="Página de ${esc(FEAT.name)}">${art(FEAT)}</a><div><div class="fmeta"><button class="pb" data-play="${FEAT.id}"></button><a class="nm" href="#beat-${FEAT.slug}">${esc(FEAT.name)}</a><span class="mono mute">${FEAT.no} · ${FEAT.bpm} BPM · ${esc(keyL(FEAT.key))} · ${esc(FEAT.genre)}</span><button class="btn acc" data-buy="${FEAT.id}" style="margin-left:auto">Licenciar · ${brl(LIC[0].price)}</button></div><div class="fwave"><canvas data-wave="${FEAT.id}" data-seek="${FEAT.id}" aria-label="Waveform de ${esc(FEAT.name)}, toque para tocar daqui"></canvas></div><div class="ftime mono mute"><span>Preview com o arranjo real</span><span>${fmt(durOf(FEAT))}</span></div></div>`;
+$('#feat').innerHTML=`<a class="art" href="#beat-${FEAT.slug}" aria-label="Página de ${esc(FEAT.name)}">${art(FEAT)}</a><div><div class="fmeta"><button class="pb" data-play="${FEAT.id}"></button><a class="nm" href="#beat-${FEAT.slug}">${esc(FEAT.name)}</a><span class="mono mute">${FEAT.no} · ${FEAT.bpm} BPM${FEAT.key?' · '+esc(keyL(FEAT.key)):''} · ${esc(FEAT.genre)}</span><button class="btn acc" data-buy="${FEAT.id}" style="margin-left:auto">Licenciar · ${brl(LIC[0].price)}</button></div><div class="fwave"><canvas data-wave="${FEAT.id}" data-seek="${FEAT.id}" aria-label="Waveform de ${esc(FEAT.name)}, toque para tocar daqui"></canvas></div><div class="ftime mono mute"><span>Preview com o arranjo real</span><span>${fmt(durOf(FEAT))}</span></div></div>`;
 $('#heroPlay').onclick=()=>playId(FEAT.id,0,B.map(b=>b.id));
 
 /* ---------- player com dither (pontos 8x8 Bayer a partir da capa) ---------- */
@@ -2001,7 +2014,7 @@ function ppDraw(){const dp=dpr0(),S=Math.round(44*dp);if(dPP.width!==S){dPP.widt
  for(let i=0;i<NP;i++){const a=PLAYD[Math.floor(i*PLAYD.length/NP)],b=PAUSED[Math.floor(i*PAUSED.length/NP)];x.beginPath();x.arc((a[0]+(b[0]-a[0])*e)*k,(a[1]+(b[1]-a[1])*e)*k,.62*k,0,6.2832);x.fill()}}
 $$('[data-skip]').forEach(cv=>{const dp=dpr0(),S=Math.round(28*dp);cv.width=cv.height=S;const x=cv.getContext('2d'),k=S/28,next=cv.dataset.skip==='next';x.fillStyle='rgba(241,240,237,.72)';
  for(let y=2;y<28;y+=2)for(let X=2;X<28;X+=2){const xx=next?X:28-X;const tri=xx>=7&&xx<=19&&Math.abs(y-14)<=(xx-7)*.85&&false||(xx>=7&&xx<=19&&Math.abs(y-14)<=(19-xx)*.85);const bar=xx>=21&&xx<=23&&y>=7&&y<=21;if((tri&&!next)||(next&&xx<=19&&xx>=7&&Math.abs(y-14)<=(19-xx)*.85)||bar){x.beginPath();x.arc(X*k,y*k,.6*k,0,6.2832);x.fill()}}});
-function dmText(){const b=BY[DM.cur];$('#dmpArt').innerHTML=art(b);$('#dmpT').textContent=b.name;$('#dmpM').textContent=b.isPack?'Demo do pack':`${b.genre} · ${b.bpm} BPM · ${b.key}`;$('#dmpDur').textContent=fmt(b._r?b._r.buf.duration:durOf(b))}
+function dmText(){const b=BY[DM.cur];$('#dmpArt').innerHTML=art(b);$('#dmpT').textContent=b.name;$('#dmpM').textContent=b.isPack?'Demo do pack':`${b.genre} · ${b.bpm} BPM${b.key?' · '+b.key:''}`;$('#dmpDur').textContent=fmt(b._r?b._r.buf.duration:durOf(b))}
 function dmLoop(now){const dt=Math.min(.05,(now-(DM.last||now))/1000);DM.last=now;
  const want=P.id||FEAT.id;if(want!==DM.cur){DM.old=DM.cur;DM.cur=want;DM.dis=DM.old?0:1;dmText();DM.need=2}
  if(DM.dis<1){DM.dis=Math.min(1,DM.dis+dt/.7);DM.need=1}
@@ -2024,7 +2037,7 @@ dmp.addEventListener('pointermove',e=>{if(noMo||e.pointerType!=='mouse')return;c
 dmp.addEventListener('pointerleave',()=>{DM.hover=false;DM.need=1;dmp.style.setProperty('--rx','0deg');dmp.style.setProperty('--ry','0deg')});
 requestAnimationFrame(dmLoop);
 const latest=[...B].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
-$('#dropList').innerHTML=latest.map(b=>`<article class="drop tile" data-id="${b.id}"><div class="art"><a href="#beat-${b.slug}" style="display:block;line-height:0" aria-label="${esc(b.name)}">${art(b)}</a><button class="pb" data-play="${b.id}"></button></div><h3><a href="#beat-${b.slug}">${esc(b.name)}</a></h3><div class="d2"><span class="mono mute">${b.bpm} BPM · ${esc(b.key)} · ${new Date(b.date+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</span><button class="btn acc" data-buy="${b.id}" aria-label="Licenciar ${esc(b.name)}" style="min-height:38px;padding:0 12px">Licenciar</button></div></article>`).join('');
+$('#dropList').innerHTML=latest.map(b=>`<article class="drop tile" data-id="${b.id}"><div class="art"><a href="#beat-${b.slug}" style="display:block;line-height:0" aria-label="${esc(b.name)}">${art(b)}</a><button class="pb" data-play="${b.id}"></button></div><h3><a href="#beat-${b.slug}">${esc(b.name)}</a></h3><div class="d2"><span class="mono mute">${b.bpm} BPM${b.key?' · '+esc(b.key):''} · ${new Date(b.date+'T12:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</span><button class="btn acc" data-buy="${b.id}" aria-label="Licenciar ${esc(b.name)}" style="min-height:38px;padding:0 12px">Licenciar</button></div></article>`).join('');
 const dl=$('#dropList');$('#dPrev').onclick=()=>dl.scrollBy({left:-dl.clientWidth*.8,behavior:'smooth'});$('#dNext').onclick=()=>dl.scrollBy({left:dl.clientWidth*.8,behavior:'smooth'});
 dl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#dNext').click();if(e.key==='ArrowLeft')$('#dPrev').click()});
 
@@ -2044,7 +2057,7 @@ function finder(){
   const ss=!FF.style||b.genre===FF.style?1:0;if(FF.style&&ss)why.push(b.genre);
   const fs=!FF.focus?1:(FF.focus==='mel')===melodic(b)?1:.3;
   const score=Math.min(1,ms)*35+bs*25+es*20+ss*12+fs*8;return{b,score:Math.round(score),why}}).sort((a,b)=>b.score-a.score).slice(0,4);
- $('#fRes').innerHTML=fTop.map(({b,score,why})=>`<li class="tile" data-id="${b.id}"><button class="pb" data-play="${b.id}"></button><a class="art" href="#beat-${b.slug}" aria-label="${esc(b.name)}">${art(b)}</a><div><a class="nm" href="#beat-${b.slug}">${esc(b.name)}</a><span class="sub">${esc(b.genre)} · ${b.bpm} BPM · ${esc(b.key)}</span><div class="why">${why.slice(0,4).map(w=>`<span>${esc(w)}</span>`).join('')}</div></div><span class="match" aria-label="Compatibilidade ${score}%">${score}%</span></li>`).join('');
+ $('#fRes').innerHTML=fTop.map(({b,score,why})=>`<li class="tile" data-id="${b.id}"><button class="pb" data-play="${b.id}"></button><a class="art" href="#beat-${b.slug}" aria-label="${esc(b.name)}">${art(b)}</a><div><a class="nm" href="#beat-${b.slug}">${esc(b.name)}</a><span class="sub">${esc(b.genre)} · ${b.bpm} BPM${b.key?' · '+esc(b.key):''}</span><div class="why">${why.slice(0,4).map(w=>`<span>${esc(w)}</span>`).join('')}</div></div><span class="match" aria-label="Compatibilidade ${score}%">${score}%</span></li>`).join('');
  sync();
 }
 $('#fPlayAll').onclick=()=>fTop.length&&playId(fTop[0].b.id,0,fTop.map(x=>x.b.id));
@@ -2438,6 +2451,15 @@ setTimeout(()=>{const sec=document.getElementById('vitrine'),vit=document.getEle
  vit.addEventListener('pointerleave',()=>{vit.style.setProperty('--mx',0);vit.style.setProperty('--my',0)});
 },0);
 
+/* ---------- player em tela cheia: botão repetir espelha o do player ---------- */
+(()=>{const r=document.getElementById('fpRep'),o=document.getElementById('plRep');if(!r||!o)return;const sync=()=>{const p=o.getAttribute('aria-pressed');r.setAttribute('aria-pressed',p);r.setAttribute('aria-label',o.getAttribute('aria-label')||'Repetir');r.classList.toggle('one',/faixa|uma/i.test(o.getAttribute('aria-label')||''))};r.onclick=()=>{o.click();sync()};new MutationObserver(sync).observe(o,{attributes:true});sync()})();
+/* ---------- folhas (fila, licença, carrinho): arrastar para baixo fecha no celular ---------- */
+(()=>{const sh=document.getElementById('sheet'),x=document.getElementById('shX');if(!sh||!x)return;let y0=0,dy=0,t0=0,drag=false,ok=false;
+ sh.addEventListener('touchstart',e=>{if(innerWidth>760)return;const b=document.getElementById('shB');ok=!b||b.scrollTop<=0||!!e.target.closest('.sh-h');y0=e.touches[0].clientY;dy=0;t0=performance.now();drag=false},{passive:true});
+ sh.addEventListener('touchmove',e=>{if(!ok)return;dy=e.touches[0].clientY-y0;if(!drag&&dy>8){drag=true;sh.style.transition='none'}if(drag){if(e.cancelable)e.preventDefault();sh.style.transform=`translateY(${Math.max(0,dy)}px)`}},{passive:false});
+ const end=()=>{if(!drag){ok=false;return}drag=false;ok=false;sh.style.transition='';const v=dy/Math.max(1,performance.now()-t0);if(dy>120||v>.6){sh.style.transform=`translateY(100%)`;setTimeout(()=>{x.click();sh.style.transform=''},220)}else sh.style.transform=''};
+ sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end)})();
+
 /* ---------- logo 3D: já nasce em 3D (sem imagem antes); imagem só se o aparelho não tiver WebGL ---------- */
 (()=>{const st=document.getElementById('w3d'),cv=document.getElementById('w3dCv');if(!st||!cv)return;
  const fb=()=>{const im=st.querySelector('.w3d-fb');if(im&&!im.src)im.src=im.dataset.src;st.classList.add('nogl')};
@@ -2606,7 +2628,7 @@ const ALB=[
 $('#mart').innerHTML=ALB.map(a=>{const c=BY[a.cover];return`<article class="ma" data-alb="${a.id}"><div class="ma-box"><div class="ma-vin" aria-hidden="true"><div class="ma-disc"><img src="img/mg-black.webp" alt="" loading="lazy" decoding="async"></div></div><button class="ma-cov" data-albplay="${a.id}" aria-label="Tocar ${esc(a.name)}, ${esc(a.kind)}">${art(c)}</button><span class="ma-pp" aria-hidden="true"></span></div><div class="ma-info"><span class="tg">${esc(a.kind)}</span><h3>${esc(a.name)}</h3><p class="mute" style="font-size:14px">${esc(a.info)}</p><div class="d2">${a.pack?`<span class="price">${brl(PACKS.find(p=>p.id===a.pack).price)}</span><button class="btn acc" data-pack="${a.pack}">Adicionar</button>`:`<span class="mono mute">Licença por beat</span><button class="btn" data-albq="${a.id}">Ver faixas</button>`}</div></div></article>`}).join('');
 const maTip=$('#maTip');
 $('#mart').addEventListener('click',e=>{const p=e.target.closest('[data-albplay]');if(p){const a=ALB.find(x=>x.id===p.dataset.albplay),inA=a.q.includes(P.id);if(inA)playId(P.id);else playId(a.q[0],0,a.q);return}
- const q=e.target.closest('[data-albq]');if(q){const a=ALB.find(x=>x.id===q.dataset.albq);openSheet(a.name,a.q.map(id=>{const b=BY[id];return`<div class="qrow tile" data-id="${id}"><button class="pb" data-play="${id}"></button><span class="art">${art(b)}</span><div><b>${esc(b.name)}</b><span class="sub">${esc(b.genre)} · ${b.bpm} BPM · ${esc(b.key)}</span></div><button class="btn acc" data-buy="${id}" style="min-height:38px;padding:0 12px">Licenciar</button></div>`}).join(''),`<button class="btn acc" id="albAll" style="flex:1">Tocar o álbum</button>`);$('#albAll').onclick=()=>playId(a.q[0],0,a.q);sync()}});
+ const q=e.target.closest('[data-albq]');if(q){const a=ALB.find(x=>x.id===q.dataset.albq);openSheet(a.name,a.q.map(id=>{const b=BY[id];return`<div class="qrow tile" data-id="${id}"><button class="pb" data-play="${id}"></button><span class="art">${art(b)}</span><div><b>${esc(b.name)}</b><span class="sub">${esc(b.genre)} · ${b.bpm} BPM${b.key?' · '+esc(b.key):''}</span></div><button class="btn acc" data-buy="${id}" style="min-height:38px;padding:0 12px">Licenciar</button></div>`}).join(''),`<button class="btn acc" id="albAll" style="flex:1">Tocar o álbum</button>`);$('#albAll').onclick=()=>playId(a.q[0],0,a.q);sync()}});
 $('#mart').addEventListener('pointermove',e=>{const m=e.target.closest('.ma-cov');if(!m||e.pointerType!=='mouse'){maTip.classList.remove('on');return}const a=ALB.find(x=>x.id===m.dataset.albplay);maTip.innerHTML=`<b>ValaTracks</b>  •  ${esc(a.name)}`;let x=e.clientX+20,y=e.clientY-50;const w=maTip.offsetWidth||260;if(x+w>innerWidth)x=e.clientX-w-20;if(y<0)y=e.clientY+20;maTip.style.left=x+'px';maTip.style.top=y+'px';maTip.classList.add('on')});
 $('#mart').addEventListener('pointerleave',()=>maTip.classList.remove('on'));
 (function maLoop(){$$('.ma').forEach(el=>{const a=ALB.find(x=>x.id===el.dataset.alb),on=P.on&&a.q.includes(P.id);if(el.classList.contains('on')!==on){el.classList.toggle('on',on);$('.ma-pp',el).innerHTML=on?I.pause:I.play}else if(!$('.ma-pp',el).innerHTML)$('.ma-pp',el).innerHTML=I.play});requestAnimationFrame(maLoop)})();
@@ -2669,7 +2691,7 @@ function renderBeatPage(slug){
  <div class="scroll" data-beat="${b.id}"><table class="lt">${licTable(b)}</table></div>
  <p class="note">${b.excl?'Exclusividade disponível: após a compra exclusiva o beat sai da loja.':'O produtor não oferece exclusividade para este beat.'} Condições demonstrativas.</p>
  <h2 style="margin:56px 0 8px;font-size:30px">Na mesma vibe</h2>
- <ol class="list">${rel.map(x=>`<li class="row" data-id="${x.id}"><span class="no mono mute">${x.no}</span><button class="pb" data-play="${x.id}"></button><a class="art" href="#beat-${x.slug}" tabindex="-1" aria-hidden="true">${art(x)}</a><span><a class="nm" href="#beat-${x.slug}">${esc(x.name)}</a><span class="sub">${esc(x.genre)}<span class="mm"> · ${x.bpm} BPM · ${esc(x.key)}</span></span></span><span class="bpm mono">${x.bpm} BPM</span><span class="key mono">${esc(x.key)}</span><canvas class="mw" data-wave="${x.id}" data-seek="${x.id}" aria-label="Waveform de ${esc(x.name)}"></canvas><span class="dur mono mute">${fmt(durOf(x))}</span>${favBtn(x.id)}<button class="btn acc buy" data-buy="${x.id}">${brl(LIC[0].price)}</button></li>`).join('')}</ol>
+ <ol class="list">${rel.map(x=>`<li class="row" data-id="${x.id}"><span class="no mono mute">${x.no}</span><button class="pb" data-play="${x.id}"></button><a class="art" href="#beat-${x.slug}" tabindex="-1" aria-hidden="true">${art(x)}</a><span><a class="nm" href="#beat-${x.slug}">${esc(x.name)}</a><span class="sub">${esc(x.genre)}<span class="mm"> · ${x.bpm} BPM${x.key?' · '+esc(x.key):''}</span></span></span><span class="bpm mono">${x.bpm} BPM</span><span class="key mono">${esc(x.key)}</span><canvas class="mw" data-wave="${x.id}" data-seek="${x.id}" aria-label="Waveform de ${esc(x.name)}"></canvas><span class="dur mono mute">${fmt(durOf(x))}</span>${favBtn(x.id)}<button class="btn acc buy" data-buy="${x.id}">${brl(LIC[0].price)}</button></li>`).join('')}</ol>
  <p class="note" style="margin-top:28px">Dúvidas sobre licença, entrega ou pagamento? <a href="#faq">Veja as perguntas frequentes</a>.</p>`;
  document.title=`${b.name} · beat ${b.genre} ${b.bpm} BPM ${keyL(b.key)} | ValaTracks`;
  $('#share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('Link copiado')}catch(e){toast(location.href)}};

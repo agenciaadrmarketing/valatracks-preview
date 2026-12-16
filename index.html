@@ -574,18 +574,13 @@ header.top .logo .mgl{height:30px;width:auto}
 
 
 
-/* rodapé: aurora verde que nasce atrás do rodapé conforme ele entra na tela */
-.vf{position:relative;overflow:hidden;padding-bottom:calc(clamp(90px,10vw,140px) + 22px)!important}
-body:has(#player.show) .vf{padding-bottom:calc(clamp(90px,10vw,140px) + 110px)!important}
+/* rodapé: Ruixen Gradient Footer nas cores da marca. O brilho fica preso no fundo da tela e sobe do chão nos últimos 45vh de rolagem */
+.vf{position:relative;padding-bottom:45vh!important}
+body:has(#player.show) .vf{padding-bottom:calc(45vh + 80px)!important}
 .vf>*:not(.vfg){position:relative;z-index:1}
-.vfg{position:absolute;left:0;right:0;bottom:0;height:clamp(300px,36vw,520px);pointer-events:none;z-index:0;--p:0;opacity:calc(.25 + var(--p)*.75)}
-.vfg i{position:absolute;left:50%;bottom:0;border-radius:50%;filter:blur(clamp(30px,5vw,70px));transform:translate(-50%,calc((1 - var(--p))*55%)) scale(calc(.75 + var(--p)*.25));transition:transform .2s linear}
-.vfg .g1{width:130%;height:80%;bottom:-34%;background:radial-gradient(closest-side,rgba(198,250,5,.55) 0%,rgba(222,255,120,.35) 50%,transparent 100%)}
-.vfg .g2{width:78%;height:62%;bottom:-24%;background:radial-gradient(closest-side,#C6FA05 0%,rgba(198,250,5,.75) 40%,transparent 100%);animation:vfgA 9s ease-in-out infinite alternate}
-.vfg .g3{width:42%;height:40%;bottom:-16%;background:radial-gradient(closest-side,#f4ffc2 0%,rgba(226,255,140,.7) 45%,transparent 100%);animation:vfgB 7s ease-in-out infinite alternate;mix-blend-mode:screen}
-@keyframes vfgA{0%{margin-left:-6%}100%{margin-left:6%}}
-@keyframes vfgB{0%{margin-left:5%;opacity:.8}100%{margin-left:-5%;opacity:1}}
-@media (prefers-reduced-motion:reduce){.vfg i{animation:none}}
+.vfg{position:fixed;left:0;right:0;bottom:0;height:45vh;pointer-events:none;transform-origin:bottom;transform:scaleY(.045);will-change:transform;z-index:0}
+.vfg svg{height:100%;width:100%;display:block}
+@media(max-width:760px){.vfg{bottom:var(--tabH,0px)}.vf{padding-bottom:calc(45vh + 10px)!important}body:has(#player.show) .vf{padding-bottom:calc(45vh + 76px)!important}}
 .vf-legal{position:relative;z-index:2}
 /* capas: carrossel com bordas derretendo (Edge Blur Carousel, adaptado sem React) */
 .ebc{position:relative;height:min(86svh,720px);min-height:520px;background:#080807;overflow:hidden;touch-action:pan-y;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
@@ -988,8 +983,6 @@ html.fp-lock,html.fp-lock body{overflow:hidden}
  #player.swipe{transition:none}
  .mini-prog{top:auto;bottom:0;left:8px;right:8px;height:2px;background:rgba(241,240,237,.18);border-radius:2px}
  body{padding-bottom:var(--tabH)}
- body:has(#player.show) .vf{padding-bottom:calc(clamp(90px,10vw,140px) + 150px)!important}
- .vf{padding-bottom:calc(clamp(90px,10vw,140px) + 80px)!important}
  #fp{z-index:60}
  #fp{background:linear-gradient(180deg,var(--fpc,#2a2a26) 0%,#0b0b0a 62%)}
 }
@@ -1070,6 +1063,87 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .lenis.lenis-stopped{overflow:clip}
 .lenis.lenis-smooth iframe{pointer-events:none}
+
+/* ===== vitrine dos kits: rolagem troca o produto e a cor do fundo (efeito das camisas da DELFXS) ===== */
+.vit-sec{position:relative;height:calc(100svh * 4.4)}
+.vit{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;container-type:inline-size;background:var(--vb,#0c140a);color:var(--vf,#F1F0ED);transition:background-color .9s cubic-bezier(.4,0,.2,1),color .5s ease}
+.vit-veil{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.vit-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(32% 42% at 66% 40%,var(--vspot,rgba(255,255,255,.12)),transparent 72%),radial-gradient(34% 9% at 66% 86%,var(--vpool,rgba(255,255,255,.08)),transparent 75%),linear-gradient(180deg,transparent 0 60%,var(--vfloor,rgba(0,0,0,.45)) 100%),radial-gradient(130% 100% at 62% 42%,transparent 50%,var(--vedge,rgba(0,0,0,.6)) 100%);transition:opacity .9s}
+.vit::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vit-body{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,33cqw) minmax(0,1fr);column-gap:4cqw;align-items:center;padding:84px 5.5cqw 40px}
+.vit-left{display:flex;flex-direction:column;gap:2rem}
+.vit-k{margin:0;font-size:12px;letter-spacing:.28em;color:var(--va)}
+.vit-info{position:relative;min-height:15rem}
+.vit-panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:1rem;opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.vit-panel.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.12s}
+.vit-panel h2{margin:0;font:700 clamp(40px,5cqw,84px)/.92 var(--t);letter-spacing:-.04em}
+.vit-panel p{margin:0;max-width:30rem;font-size:15px;line-height:1.6;color:var(--vm)}
+.vit-panel dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px;max-width:30rem}
+.vit-panel dt{font-family:var(--mono);letter-spacing:.14em;color:var(--vm)}
+.vit-panel dd{margin:0}
+.vit-ctl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1.4rem 2rem}
+.vit-lbl{display:block;font-size:11px;letter-spacing:.2em;color:var(--vm);margin-bottom:.7rem}
+.vit-sw{display:flex;gap:12px}
+.vit-sw button{width:40px;height:40px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--sw) center/cover;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--vf) 30%,transparent);transition:box-shadow .3s,transform .2s}
+.vit-sw button:hover{transform:scale(1.08)}
+.vit-sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--vb),0 0 0 5px var(--vf)}
+.vit-buy{display:flex;align-items:center;gap:16px}
+.vit-buy .vit-pr{font:700 30px/1 var(--mono);animation:vitPr .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes vitPr{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.vit-stage{position:relative;height:min(80svh,54cqw);align-self:center}
+.vit-word{position:absolute;left:50%;top:34%;translate:-50% -50%;font:800 15cqw/.8 var(--t);letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap;color:color-mix(in oklab,var(--vf) 11%,transparent);pointer-events:none;-webkit-mask:linear-gradient(180deg,#000 30%,transparent 92%);mask:linear-gradient(180deg,#000 30%,transparent 92%);transition:opacity .5s}
+.vit-word.sw{opacity:0}
+.vit-floor{position:absolute;left:26%;right:26%;bottom:4%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);filter:blur(8px)}
+.vit-items{position:absolute;inset:0;perspective:1400px}
+.vit-it{position:absolute;inset:6% 12% 12%;display:grid;place-items:center;opacity:0;transform:translateY(14%) scale(.86) rotateX(10deg);transition:opacity .7s ease,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.vit-it.on{opacity:1;transform:none;pointer-events:auto}
+.vit-it.out{opacity:0;transform:translateY(-12%) scale(.9) rotateX(-8deg)}
+.vit-fl{position:relative;width:min(100%,62cqh,560px);aspect-ratio:1;animation:vitF 5.2s ease-in-out infinite}
+@keyframes vitF{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2cqw)}}
+.vit-tilt{position:absolute;inset:0;transform:rotateY(calc(var(--mx,0)*14deg)) rotateX(calc(var(--my,0)*-10deg));transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.vit-disc{position:absolute;top:4%;bottom:4%;left:18%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--va) 0 16%,#0b0b0a 16.5% 18%,transparent 18.5%),repeating-radial-gradient(circle,#121211 0 1.2px,#1d1d1b 1.6px 2.6px),#111;box-shadow:0 20px 50px rgba(0,0,0,.5);transform:translateX(0) rotate(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .15s}
+.vit-it.on .vit-disc{transform:translateX(34%) rotate(160deg)}
+.vit-disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 40deg,rgba(255,255,255,.14) 55deg,transparent 75deg 210deg,rgba(255,255,255,.1) 230deg,transparent 250deg)}
+.vit-cov{position:absolute;inset:0;width:84%;height:84%;margin:auto 0 auto 0;top:8%;left:0;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;box-shadow:0 40px 70px -20px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06);background:#111}
+.vit-cov img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.vit-cov:hover img{transform:scale(1.04)}
+.vit-cov::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.18),transparent 40%);pointer-events:none}
+.vit-play{position:absolute;left:5%;bottom:20%;z-index:2;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--va);color:#0b0b0a;border:0;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
+.vit-play:hover{transform:scale(1.07)}.vit-play svg{width:22px;height:22px}
+.vit-nav{position:absolute;right:2.2cqw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.vit-nav i{display:block;width:14px;height:1px;background:currentColor;opacity:.45;margin-left:auto;transition:width .4s cubic-bezier(.2,.8,.2,1),opacity .3s,background-color .3s}
+.vit-nav i.on{width:34px;opacity:1;background:var(--va)}
+.vit-hint{position:absolute;right:5.5cqw;bottom:18px;margin:0;font-size:11px;letter-spacing:.16em;color:var(--vm)}
+.vit .btn.acc{background-color:var(--va)}
+@container (max-width:900px){
+ .vit-body{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto auto;row-gap:8px;padding:76px 20px calc(20px + var(--tabH,0px)) ;align-items:stretch}
+ .vit-left{display:contents}
+ .vit-stage{order:-1;height:auto;min-height:0;align-self:stretch}
+ .vit-k{text-align:center}
+ .vit-word{font-size:26cqw}
+ .vit-info{min-height:3.4rem}
+ .vit-k{margin-top:-6px}
+ .vit-panel{justify-content:flex-end;align-items:center;text-align:center;gap:.4rem}
+ .vit-panel p,.vit-panel dl{display:none}
+ .vit-panel h2{font-size:clamp(32px,10cqw,48px)}
+ .vit-ctl{justify-content:center;gap:12px 20px;align-items:center}
+ .vit-lbl{display:none}
+ .vit-sw button{width:34px;height:34px}
+ .vit-hint,.vit-nav{display:none}
+ .vit-fl{width:min(100%,46svh)}
+ .vit-play{width:50px;height:50px}
+}
+@media(max-width:760px){body:has(#player.show) .vit-body{padding-bottom:calc(84px + var(--tabH,0px))}}
+@media (prefers-reduced-motion:reduce){.vit,.vit *{transition:none!important;animation:none!important}}
+
+/* celular: sem barra fixa no topo (a navegação fica nas abas de baixo, como num app) */
+@media(max-width:760px){
+ header.top{position:absolute;left:0;right:0;top:0;background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:max(10px,env(safe-area-inset-top))}
+ header.top .logo{width:44px;height:44px;border-radius:12px}
+ header.top .logo .mgl{height:26px}
+ html{scroll-padding-top:0}
+ .hero{padding-top:72px}
+}
 </style>
 </head>
 <body>
@@ -1091,7 +1165,7 @@ html.lenis,html.lenis body{height:auto}
  <nav class="nav" id="mainNav" aria-label="Principal">
   <a href="#archive" class="keep">Beats</a>
   <a href="#estilos">Estilos</a>
-  <a href="#store">Kits e packs</a>
+  <a href="#vitrine">Kits e packs</a>
   <a href="#faq">Licenças</a>
   <a href="#custom">Sob medida</a>
  </nav>
@@ -1187,10 +1261,34 @@ html.lenis,html.lenis body{height:auto}
   </div>
  </section>
 
+ <section id="vitrine" class="vit-sec" aria-label="Kits e packs da ValaTracks">
+  <div class="vit" id="vit">
+   <canvas class="vit-veil" aria-hidden="true"></canvas>
+   <span class="vit-glow" aria-hidden="true"></span>
+   <div class="vit-body">
+    <div class="vit-left">
+     <p class="vit-k mono" id="vitK"></p>
+     <div class="vit-info" id="vitInfo"></div>
+     <div class="vit-ctl">
+      <div><span class="vit-lbl mono">ESCOLHA</span><div class="vit-sw" id="vitSw" role="group" aria-label="Kits e packs"></div></div>
+      <div class="vit-buy" id="vitBuy"></div>
+     </div>
+    </div>
+    <div class="vit-stage" id="vitStage">
+     <span class="vit-word" id="vitWord" aria-hidden="true"></span>
+     <span class="vit-floor" aria-hidden="true"></span>
+     <div class="vit-items" id="vitItems"></div>
+    </div>
+   </div>
+   <div class="vit-nav" id="vitNav" aria-hidden="true"></div>
+   <p class="vit-hint mono">ROLE PARA TROCAR · TOQUE NA CAPA PARA OUVIR</p>
+  </div>
+ </section>
+
  <section class="band hasbg" id="store" style="--bgimg:url(img/bg/studio.webp)">
   <div class="wrap">
-   <div class="sec-h"><h2>Kits e packs</h2><p class="mute" style="max-width:44ch">Drum kits, sample packs, loop kits e beat tapes. Toque na capa para ouvir.</p></div>
-   <div class="mart" id="mart"></div>
+   <div class="sec-h"><h2>Por dentro dos kits</h2><p class="mute" style="max-width:44ch">O que vem em cada pack, com prévia dos sons.</p></div>
+   <div class="mart" id="mart" hidden></div>
    <div class="ma-tip" id="maTip" aria-hidden="true"></div>
    <div class="store">
     <div class="packs" id="packs"></div>
@@ -1413,14 +1511,14 @@ html.lenis,html.lenis body{height:auto}
  </div>
  <div class="vf-mark vf-w" style="--d:.3s"><img src="img/wm-black.svg" alt="ValaTracks" width="1400" height="448" loading="lazy"></div>
  <div class="vf-legal"><span>© 2026 ValaTracks</span><span>Beats, drum kits e sample packs autorais</span></div>
-<div class="vfg" id="vfg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
+<div class="vfg" id="vfg" aria-hidden="true"><svg viewBox="0 0 1271 599" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vfgG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#080807"/><stop offset="0.1827" stop-color="#3d5200"/><stop offset="0.2837" stop-color="#8fb800"/><stop offset="0.4135" stop-color="#F1F0ED"/><stop offset="0.5866" stop-color="#C6FA05"/><stop offset="0.6827" stop-color="#a8d900"/><stop offset="0.8029" stop-color="#e4ff7a"/><stop offset="1" stop-color="rgba(241,240,237,0)"/></linearGradient><filter id="vfgB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur id="vfgBlur" stdDeviation="15"/></filter></defs><g filter="url(#vfgB)"><rect x="0.00" y="276.14" width="173.70" height="322.86" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="141.22" y="196.88" width="173.70" height="402.12" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="282.44" y="123.82" width="173.70" height="475.18" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="423.67" y="59.33" width="173.70" height="539.67" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="564.89" y="11.98" width="173.70" height="587.02" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="706.11" y="59.33" width="173.70" height="539.67" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="847.33" y="123.82" width="173.70" height="475.18" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="988.56" y="196.88" width="173.70" height="402.12" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="1129.78" y="276.14" width="173.70" height="322.86" fill="url(#vfgG)"/></g></svg></div>
 </footer>
 
 <nav class="tabbar" id="tabbar" aria-label="Navegação do app">
  <a href="#top" data-sec="top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6h-6v6H4z"/></svg><span>Início</span></a>
  <a href="#archive" data-sec="archive" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Buscar</span></a>
  <a href="#estilos" data-sec="estilos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/></svg><span>Estilos</span></a>
- <a href="#store" data-sec="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 7h16v13H4zM8 7V4h8v3"/></svg><span>Kits</span></a>
+ <a href="#vitrine" data-sec="vitrine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 7h16v13H4zM8 7V4h8v3"/></svg><span>Kits</span></a>
  <button type="button" id="tabCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 7h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Carrinho</span><b class="tct" id="tabCt" hidden>0</b></button>
 </nav>
 <div id="player" aria-label="Player">
@@ -2170,10 +2268,11 @@ const dcBurn=(()=>{const box=document.getElementById('dcbg');if(!box)return null
  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
  matchMedia('(min-width:761px)').addEventListener('change',()=>set(false))})();
 
-/* ---------- rodapé: a aurora sobe conforme o rodapé aparece ---------- */
-(()=>{const el=document.getElementById('vfg'),ft=document.getElementById('rodape');if(!el||!ft)return;let raf=0;
- const m=()=>{raf=0;const r=ft.getBoundingClientRect(),vh=innerHeight,t=Math.max(0,Math.min(1,(vh-r.top)/Math.max(1,Math.min(r.height,vh))));el.style.setProperty('--p',(t*t*(3-2*t)).toFixed(3))};
- const q=()=>{if(!raf)raf=requestAnimationFrame(m)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);m()})();
+/* ---------- rodapé (Ruixen): o brilho cresce do chão até a altura cheia exatamente no fim da página ---------- */
+(()=>{const el=document.getElementById('vfg'),bl=document.getElementById('vfgBlur');if(!el)return;const MIN=.045,de=document.documentElement;let raf=0;
+ const blur=()=>{const w=el.offsetWidth||innerWidth,h=el.offsetHeight||1;const px=Math.min(30,Math.max(18,w*.016));bl&&bl.setAttribute('stdDeviation',`${(px*1271/w).toFixed(1)} ${(px*599/h).toFixed(1)}`)};
+ const m=()=>{raf=0;const h=el.offsetHeight||1,left=de.scrollHeight-innerHeight-scrollY,t=Math.max(0,Math.min(1,(h-left)/h));el.style.transform=`scaleY(${(MIN+(1-MIN)*t).toFixed(4)})`};
+ const q=()=>{if(!raf)raf=requestAnimationFrame(m)};addEventListener('scroll',q,{passive:true});addEventListener('resize',()=>{blur();q()});blur();m()})();
 
 /* ---------- capas do catálogo: carrossel com bordas derretendo (porte do Edge Blur Carousel, de Cycloto) ---------- */
 setTimeout(()=>{const root=document.getElementById('arquivo');if(!root||typeof B==='undefined')return;
@@ -2299,6 +2398,45 @@ float fx=p.x/uRes.x,fy=p.y/uRes.y;col*=smoothstep(0.,max(uFadeY,.0001),fy)*smoot
   const chk=()=>{const busy=(document.getElementById('sheet')&&!document.getElementById('sheet').hidden)||document.documentElement.classList.contains('fp-lock')||(document.getElementById('intro')&&!document.getElementById('intro').hidden&&getComputedStyle(document.getElementById('intro')).display!=='none');busy?L.stop():L.start()};
   new MutationObserver(chk).observe(document.documentElement,{attributes:true,attributeFilter:['class']});lockers.forEach(el=>new MutationObserver(chk).observe(el,{attributes:true,attributeFilter:['hidden','class','style']}));chk()};
  const sc=document.createElement('script');sc.src='js/lenis.js';sc.async=true;sc.onload=go;document.head.appendChild(sc)})();
+
+/* ---------- vitrine dos kits: rolagem troca o produto e a cor do fundo ---------- */
+setTimeout(()=>{const sec=document.getElementById('vitrine'),vit=document.getElementById('vit');if(!sec||!vit||typeof ALB==='undefined')return;
+ const TH={'kit-1':{b:'#0d1409',f:'#F1F0ED',m:'rgba(241,240,237,.62)',a:'#C6FA05',w:'CONCRETO',spot:'rgba(198,250,5,.16)',dark:1},
+  'smp-1':{b:'#e9e3f2',f:'#140b1c',m:'rgba(20,11,28,.62)',a:'#c0148f',w:'SAMPLES',spot:'rgba(255,255,255,.85)',dark:0},
+  'loop-1':{b:'#160e05',f:'#F3EAD9',m:'rgba(243,234,217,.6)',a:'#e8a33a',w:'NOTURNO',spot:'rgba(232,163,58,.16)',dark:1},
+  'lado-a':{b:'#efe9df',f:'#120806',m:'rgba(18,8,6,.6)',a:'#e2361b',w:'LADO A',spot:'rgba(255,253,248,.9)',dark:0},
+  'lado-b':{b:'#070a1d',f:'#E9ECFF',m:'rgba(233,236,255,.6)',a:'#7d95ff',w:'LADO B',spot:'rgba(125,149,255,.18)',dark:1}};
+ const L=ALB.filter(a=>TH[a.id]),N=L.length;const cv=c=>c.includes('/')?c:`img/cv/${c}.webp`;
+ const pack=a=>a.pack&&typeof PACKS!=='undefined'?PACKS.find(p=>p.id===a.pack):null;
+ const fmtP=v=>typeof brl==='function'?brl(v):'R$ '+v;
+ const info=document.getElementById('vitInfo'),items=document.getElementById('vitItems'),sw=document.getElementById('vitSw'),nav=document.getElementById('vitNav'),buy=document.getElementById('vitBuy'),word=document.getElementById('vitWord'),kk=document.getElementById('vitK');
+ const plI='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+ info.innerHTML=L.map((a,i)=>{const p=pack(a);const n=(p&&p.n)||'';return`<div class="vit-panel" data-i="${i}"><h2>${esc(a.name)}</h2><p>${esc(a.info)}${a.q&&a.q.length>1?'. Toque na capa e ouça todas as faixas em sequência.':'. Toque na capa para ouvir a prévia.'}</p><dl><dt>TIPO</dt><dd>${esc(a.kind)}</dd><dt>FORMATO</dt><dd>${a.pack?'WAV 24-bit, pronto para qualquer DAW':'Licença por beat, MP3, WAV ou stems'}</dd></dl></div>`}).join('');
+ items.innerHTML=L.map((a,i)=>`<div class="vit-it" data-i="${i}"><div class="vit-fl"><div class="vit-tilt"><span class="vit-disc" aria-hidden="true"></span><button class="vit-cov" data-i="${i}" aria-label="Ouvir ${esc(a.name)}"><img src="${cv(a.cover)}" alt="Capa de ${esc(a.name)}" loading="lazy" decoding="async"></button><button class="vit-play" data-i="${i}" aria-label="Tocar ${esc(a.name)}">${plI}</button></div></div></div>`).join('');
+ sw.innerHTML=L.map((a,i)=>`<button type="button" data-i="${i}" aria-pressed="false" aria-label="${esc(a.name)}" title="${esc(a.name)}" style="--sw:url('${cv(a.cover)}')"></button>`).join('');
+ nav.innerHTML=L.map(()=>'<i></i>').join('');
+ const panels=[...info.children],its=[...items.children],sws=[...sw.children],ticks=[...nav.children];
+ let cur=-1;
+ const set=i=>{if(i===cur)return;const prev=cur;cur=i;const a=L[i],t=TH[a.id];
+  vit.style.setProperty('--vb',t.b);vit.style.setProperty('--vf',t.f);vit.style.setProperty('--vm',t.m);vit.style.setProperty('--va',t.a);vit.style.setProperty('--vspot',t.spot);
+  vit.style.setProperty('--vfloor',t.dark?'rgba(0,0,0,.55)':'rgba(120,104,84,.2)');vit.style.setProperty('--vedge',t.dark?'rgba(0,0,0,.75)':'rgba(96,82,64,.3)');vit.style.setProperty('--vpool',t.dark?'rgba(255,255,255,.07)':'rgba(255,252,245,.55)');
+  panels.forEach((p,k)=>p.classList.toggle('on',k===i));
+  its.forEach((p,k)=>{p.classList.toggle('on',k===i);p.classList.toggle('out',k===prev&&k!==i)});
+  setTimeout(()=>its.forEach((p,k)=>k!==cur&&p.classList.remove('out')),900);
+  sws.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));ticks.forEach((b,k)=>b.classList.toggle('on',k===i));
+  kk.textContent=`${a.kind.toUpperCase()} · ${String(i+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}`;
+  word.classList.add('sw');setTimeout(()=>{word.textContent=t.w;word.classList.remove('sw')},250);
+  const p=pack(a);buy.innerHTML=p?`<span class="vit-pr">${fmtP(p.price)}</span><button class="btn acc" data-act="pack">Adicionar</button>`:`<span class="vit-pr" style="font-size:18px">Licença por beat</span><button class="btn" data-act="q">Ver faixas</button>`};
+ const read=()=>{const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;const pr=Math.max(0,Math.min(.9999,-r.top/Math.max(1,tot)));set(Math.min(N-1,Math.floor(pr*N)))};
+ let ra=0;addEventListener('scroll',()=>{if(!ra)ra=requestAnimationFrame(()=>{ra=0;read()})},{passive:true});addEventListener('resize',read);read();
+ const goTo=i=>{const tot=sec.offsetHeight-innerHeight,y=sec.getBoundingClientRect().top+scrollY+tot*(i+.5)/N;if(window.__lenis)window.__lenis.scrollTo(y,{duration:1.1});else scrollTo({top:y,behavior:'smooth'})};
+ sw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)goTo(+b.dataset.i)});
+ const mart=document.getElementById('mart');
+ items.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const a=L[+b.dataset.i];const t=mart&&mart.querySelector(`[data-albplay="${a.id}"]`);t&&t.click()});
+ buy.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=L[cur];const t=b.dataset.act==='pack'?mart.querySelector(`[data-pack="${a.pack}"]`):mart.querySelector(`[data-albq="${a.id}"]`);t&&t.click()});
+ vit.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=vit.getBoundingClientRect();vit.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));vit.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+ vit.addEventListener('pointerleave',()=>{vit.style.setProperty('--mx',0);vit.style.setProperty('--my',0)});
+},0);
 
 /* ---------- logo 3D: já nasce em 3D (sem imagem antes); imagem só se o aparelho não tiver WebGL ---------- */
 (()=>{const st=document.getElementById('w3d'),cv=document.getElementById('w3dCv');if(!st||!cv)return;

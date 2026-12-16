@@ -1157,6 +1157,11 @@ html.lenis,html.lenis body{height:auto}
 .fp-c #fpFav[aria-pressed=true]{color:var(--acc)}
 .fp-c #fpRep[aria-pressed=true]{color:var(--acc)}
 @media(max-width:760px){#sheet::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:rgba(241,240,237,.25);margin:8px auto 0}}
+
+/* rodapé: brilho pré-renderizado (mesmo desenho do componente Ruixen: 9 colunas, curva em sino, degradê do chão para o topo), sem filtro SVG ao vivo */
+.vfg{height:var(--gh,45vh);background:url(img/glow.webp) center bottom/100% 100% no-repeat;transform:translate3d(0,0,0) scaleY(.045);backface-visibility:hidden}
+.vf{padding-bottom:calc(var(--gh,45vh) + 80px)!important}
+@media(max-width:760px){.vf{padding-bottom:calc(var(--gh,42vh) + 10px)!important}body:has(#player.show) .vf{padding-bottom:calc(var(--gh,42vh) + 76px)!important}}
 </style>
 </head>
 <body>
@@ -1524,7 +1529,7 @@ html.lenis,html.lenis body{height:auto}
  </div>
  <div class="vf-mark vf-w" style="--d:.3s"><img src="img/wm-black.svg" alt="ValaTracks" width="1400" height="448" loading="lazy"></div>
  <div class="vf-legal"><span>© 2026 ValaTracks</span><span>Beats, drum kits e sample packs autorais</span></div>
-<div class="vfg" id="vfg" aria-hidden="true"><svg viewBox="0 0 1271 599" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vfgG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#080807"/><stop offset="0.1827" stop-color="#3d5200"/><stop offset="0.2837" stop-color="#8fb800"/><stop offset="0.4135" stop-color="#F1F0ED"/><stop offset="0.5866" stop-color="#C6FA05"/><stop offset="0.6827" stop-color="#a8d900"/><stop offset="0.8029" stop-color="#e4ff7a"/><stop offset="1" stop-color="rgba(241,240,237,0)"/></linearGradient><filter id="vfgB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur id="vfgBlur" stdDeviation="15"/></filter></defs><g filter="url(#vfgB)"><rect x="0.00" y="276.14" width="173.70" height="322.86" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="141.22" y="196.88" width="173.70" height="402.12" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="282.44" y="123.82" width="173.70" height="475.18" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="423.67" y="59.33" width="173.70" height="539.67" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="564.89" y="11.98" width="173.70" height="587.02" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="706.11" y="59.33" width="173.70" height="539.67" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="847.33" y="123.82" width="173.70" height="475.18" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="988.56" y="196.88" width="173.70" height="402.12" fill="url(#vfgG)"/></g><g filter="url(#vfgB)"><rect x="1129.78" y="276.14" width="173.70" height="322.86" fill="url(#vfgG)"/></g></svg></div>
+<div class="vfg" id="vfg" aria-hidden="true"></div>
 </footer>
 
 <nav class="tabbar" id="tabbar" aria-label="Navegação do app">
@@ -2282,10 +2287,13 @@ const dcBurn=(()=>{const box=document.getElementById('dcbg');if(!box)return null
  matchMedia('(min-width:761px)').addEventListener('change',()=>set(false))})();
 
 /* ---------- rodapé (Ruixen): o brilho cresce do chão até a altura cheia exatamente no fim da página ---------- */
-(()=>{const el=document.getElementById('vfg'),bl=document.getElementById('vfgBlur');if(!el)return;const MIN=.045,de=document.documentElement;let raf=0;
- const blur=()=>{const w=el.offsetWidth||innerWidth,h=el.offsetHeight||1;const px=Math.min(30,Math.max(18,w*.016));bl&&bl.setAttribute('stdDeviation',`${(px*1271/w).toFixed(1)} ${(px*599/h).toFixed(1)}`)};
- const m=()=>{raf=0;const h=el.offsetHeight||1,left=de.scrollHeight-innerHeight-scrollY,t=Math.max(0,Math.min(1,(h-left)/h));el.style.transform=`scaleY(${(MIN+(1-MIN)*t).toFixed(4)})`};
- const q=()=>{if(!raf)raf=requestAnimationFrame(m)};addEventListener('scroll',q,{passive:true});addEventListener('resize',()=>{blur();q()});blur();m()})();
+(()=>{const el=document.getElementById('vfg'),ft=document.getElementById('rodape');if(!el||!ft)return;const MIN=.045,R=document.documentElement;let raf=0,lw=0;
+ /* altura fixa em px, medida só quando a largura muda: a barra do Safari aparecendo/sumindo não estica o brilho */
+ const size=()=>{if(innerWidth===lw&&R.style.getPropertyValue('--gh'))return;lw=innerWidth;R.style.setProperty('--gh',Math.round(innerHeight*(innerWidth<=760?.42:.45))+'px')};
+ const tabH=()=>{const t=document.getElementById('tabbar');return t&&t.offsetParent!==null?t.offsetHeight:0};
+ /* progresso medido pelo próprio rodapé: quanto falta para o fim dele encostar no fundo da tela */
+ const m=()=>{raf=0;const h=el.offsetHeight||1,left=ft.getBoundingClientRect().bottom-(innerHeight-tabH()),t=Math.max(0,Math.min(1,(h-left)/h));el.style.transform=`translate3d(0,0,0) scaleY(${(MIN+(1-MIN)*t).toFixed(4)})`};
+ const q=()=>{if(!raf)raf=requestAnimationFrame(m)};addEventListener('scroll',q,{passive:true});addEventListener('resize',()=>{size();q()});size();m();addEventListener('load',q)})();
 
 /* ---------- capas do catálogo: carrossel com bordas derretendo (porte do Edge Blur Carousel, de Cycloto) ---------- */
 setTimeout(()=>{const root=document.getElementById('arquivo');if(!root||typeof B==='undefined')return;

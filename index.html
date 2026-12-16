@@ -1795,7 +1795,12 @@ const watch=root=>$$('canvas[data-wave]',root).forEach(c=>ro.observe(c));
 /* ---------- player engine ---------- */
 const P={ctx:null,master:null,an:null,src:null,id:null,startAt:0,off:0,on:false,vol:st.get('freq.vol',.8),queue:[],rep:'off',shuf:false,busy:null};
 window.__P=P;
-function ac(){if(!P.ctx){const A=window.AudioContext||window.webkitAudioContext;P.ctx=new A();P.master=P.ctx.createGain();P.master.gain.value=P.vol;P.an=P.ctx.createAnalyser();P.an.fftSize=1024;P.master.connect(P.an).connect(P.ctx.destination)}if(P.ctx.state==='suspended')P.ctx.resume();return P.ctx}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&P.ctx&&P.on&&P.ctx.state!=='running'){P.ctx.resume().catch(()=>{})}});
+/* iPhone: o Web Audio fica mudo com a chave de silêncio ligada; pedimos a sessão de "reprodução" e, em aparelhos antigos, tocamos um áudio silencioso em loop para liberar o som */
+let unl=null;function iosUnlock(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+ if(!unl){unl=new Audio('audio/silencio.mp3');unl.loop=true;unl.preload='auto';unl.setAttribute('playsinline','');unl.volume=.01}
+ if(unl.paused){const pr=unl.play();pr&&pr.catch(()=>{})}}
+function ac(){iosUnlock();if(!P.ctx){const A=window.AudioContext||window.webkitAudioContext;P.ctx=new A();P.master=P.ctx.createGain();P.master.gain.value=P.vol;P.an=P.ctx.createAnalyser();P.an.fftSize=1024;P.master.connect(P.an).connect(P.ctx.destination)}if(P.ctx.state!=='running'){const r=P.ctx.resume();r&&r.catch(()=>{})}return P.ctx}
 const dur=()=>P.id&&BY[P.id]._r?BY[P.id]._r.buf.duration:0;
 const pos=()=>P.on?Math.min(P.ctx.currentTime-P.startAt,dur()):P.off;
 function stopSrc(){if(P.src){P.src.onended=null;try{P.src.stop()}catch(e){}P.src.disconnect();P.src=null}}
@@ -1808,7 +1813,7 @@ async function playId(id,from=0,queue){
  if(P.id!==id)return;P.busy=null;startAt(from);sync();media();
  plays[id]=(plays[id]||0)+1;
 }
-function pause(){if(!P.on)return;P.off=pos();stopSrc();P.on=false;sync()}
+function pause(){if(!P.on)return;P.off=pos();stopSrc();P.on=false;try{unl&&unl.pause()}catch(e){}sync()}
 function seek(t){if(!P.id||!BY[P.id]._r)return;t=Math.max(0,Math.min(t,dur()-.05));if(P.on)startAt(t);else{P.off=t;paintId(P.id)}}
 function setQueue(ids,cur){P.queue=ids.slice();if(P.shuf)shuffleQ(cur)}
 function shuffleQ(cur){const q=P.queue.filter(x=>x!==cur);for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}P.queue=cur?[cur,...q]:q}
